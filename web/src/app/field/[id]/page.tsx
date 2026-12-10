@@ -396,7 +396,13 @@ export default function FieldDetailPage() {
               {properties.planting_date}
             </p>
           </div>
-          {isTsSynthetic && <SyntheticBadge label="Synthetic fixture SAR" />}
+          {isTsSynthetic ? (
+            <SyntheticBadge label="Synthetic fixture SAR" />
+          ) : (
+            <span className="inline-flex items-center rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200 whitespace-nowrap">
+              Real Sentinel-1
+            </span>
+          )}
         </div>
         <SarBackscatterChart
           points={detail.timeseries?.points ?? []}

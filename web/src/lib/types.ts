@@ -27,6 +27,8 @@ export interface FieldFeature {
 
 export interface FieldsGeoJSON {
   type: "FeatureCollection";
+  name?: string;
+  note?: string;
   features: FieldFeature[];
 }
 
@@ -81,10 +83,21 @@ export interface PredictionsFile {
   fields: FieldPrediction[];
 }
 
+export interface SeasonMetrics {
+  n: number;
+  model_within_1_week_rate: number;
+  model_mae_days: number;
+  baseline_within_1_week_rate: number;
+  baseline_mae_days: number;
+}
+
 export interface MetricsFile {
   generated_at?: string;
+  as_of?: string;
   synthetic_labels?: boolean;
+  evaluation?: string;
   n_fields?: number;
+  within_days_threshold?: number;
   model_name?: string;
   baseline_name?: string;
   within_1_week_rate?: number;
@@ -96,12 +109,14 @@ export interface MetricsFile {
     name?: string;
     within_1_week_rate?: number;
     mae_days?: number;
+    interval_coverage_80?: number;
   };
   baseline?: {
     name?: string;
     within_1_week_rate?: number;
     mae_days?: number;
   };
+  by_season?: Record<string, SeasonMetrics>;
 }
 
 export interface MergedField {

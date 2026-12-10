@@ -23,7 +23,7 @@ const ESRI_STYLE: maplibregl.StyleSpecification = {
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       ],
       tileSize: 256,
-      maxzoom: 17,
+      maxzoom: 16,
       attribution: "Imagery © Esri",
     },
   },
@@ -145,6 +145,7 @@ export function FieldMap({
     const map = new maplibregl.Map({
       container,
       style: ESRI_STYLE,
+      maxZoom: 18,
       ...(initialBounds
         ? { bounds: initialBounds, fitBoundsOptions: fitOpts }
         : { center: [74.52, 18.16], zoom: 11 }),

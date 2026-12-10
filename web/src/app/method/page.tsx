@@ -14,6 +14,12 @@ function readMetricNumber(
   return null;
 }
 
+function formatPct(rate: number | null): string {
+  if (rate === null) return "—";
+  const pct = (rate * 100).toFixed(1).replace(/\.0$/, "");
+  return `${pct}%`;
+}
+
 export default function MethodPage() {
   const [data, setData] = useState<MetricsDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +49,9 @@ export default function MethodPage() {
   );
   const modelMae = readMetricNumber(m?.mae_days, m?.model?.mae_days);
   const baseMae = readMetricNumber(m?.baseline_mae_days, m?.baseline?.mae_days);
+  const intervalCoverage = readMetricNumber(undefined, m?.model?.interval_coverage_80);
   const isSyntheticLabels = Boolean(m?.synthetic_labels || data?.usingFixtures);
+  const seasonEntries = m?.by_season ? Object.entries(m.by_season) : [];
 
   return (
     <div className="mx-auto max-w-5xl space-y-4 px-3 py-4 sm:px-6 sm:py-5">
@@ -113,8 +121,8 @@ export default function MethodPage() {
             </div>
             <p className="text-[var(--text-muted)] leading-relaxed">
               Radiometrically terrain-corrected (RTC) VV and VH backscatter from Microsoft Planetary
-              Computer (archived since 2015, 6–12 day repeat). Used to compute per-field VV, VH, and
-              VH/VV ratio time series.
+              Computer (relative orbit 136 descending, archived since 2015). Used to compute
+              per-field VV, VH, and VH/VV ratio time series.
             </p>
           </div>
 
@@ -144,6 +152,7 @@ export default function MethodPage() {
             <p className="text-xs text-[var(--text-muted)]">
               Target: ripe week within ±1 week for 70% of 100+ fields, and beating the planting-date
               schedule.
+              {m?.evaluation ? ` Evaluation: ${m.evaluation}.` : ""}
             </p>
           </div>
           {isSyntheticLabels && <SyntheticBadge label="Synthetic labels" />}
@@ -154,7 +163,7 @@ export default function MethodPage() {
         ) : !data ? (
           <p className="text-xs text-[var(--text-muted)]">Loading metrics...</p>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
@@ -162,6 +171,7 @@ export default function MethodPage() {
                     <th className="px-3 py-2 font-medium">Method</th>
                     <th className="px-3 py-2 font-medium">Within ±1 week</th>
                     <th className="px-3 py-2 font-medium">Mean absolute error</th>
+                    <th className="px-3 py-2 font-medium">80% interval coverage</th>
                     <th className="px-3 py-2 font-medium">Fields evaluated</th>
                   </tr>
                 </thead>
@@ -171,10 +181,13 @@ export default function MethodPage() {
                       {m?.model_name ?? m?.model?.name ?? "KapniSetu SAR model"}
                     </td>
                     <td className="px-3 py-2.5 font-mono font-semibold text-emerald-700 dark:text-emerald-300">
-                      {modelWithin1Wk !== null ? `${Math.round(modelWithin1Wk * 100)}%` : "—"}
+                      {formatPct(modelWithin1Wk)}
                     </td>
                     <td className="px-3 py-2.5 font-mono text-[var(--text)]">
-                      {modelMae !== null ? `${modelMae.toFixed(1)} days` : "—"}
+                      {modelMae !== null ? `${modelMae.toFixed(2)} days` : "—"}
+                    </td>
+                    <td className="px-3 py-2.5 font-mono text-[var(--text)]">
+                      {formatPct(intervalCoverage)}
                     </td>
                     <td className="px-3 py-2.5 font-mono text-[var(--text)]">
                       {m?.n_fields ?? "—"}
@@ -185,11 +198,12 @@ export default function MethodPage() {
                       {m?.baseline_name ?? m?.baseline?.name ?? "Planting-date schedule baseline"}
                     </td>
                     <td className="px-3 py-2.5 font-mono text-[var(--text-muted)]">
-                      {baseWithin1Wk !== null ? `${Math.round(baseWithin1Wk * 100)}%` : "—"}
+                      {formatPct(baseWithin1Wk)}
                     </td>
                     <td className="px-3 py-2.5 font-mono text-[var(--text-muted)]">
-                      {baseMae !== null ? `${baseMae.toFixed(1)} days` : "—"}
+                      {baseMae !== null ? `${baseMae.toFixed(2)} days` : "—"}
                     </td>
+                    <td className="px-3 py-2.5 font-mono text-[var(--text-muted)]">—</td>
                     <td className="px-3 py-2.5 font-mono text-[var(--text-muted)]">
                       {m?.n_fields ?? "—"}
                     </td>
@@ -197,6 +211,45 @@ export default function MethodPage() {
                 </tbody>
               </table>
             </div>
+
+            {seasonEntries.length > 0 && (
+              <div className="space-y-1.5">
+                <h3 className="text-xs font-semibold text-[var(--text)]">By planting season</h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-muted)]">
+                        <th className="px-3 py-1.5 font-medium">Season</th>
+                        <th className="px-3 py-1.5 font-medium">Fields</th>
+                        <th className="px-3 py-1.5 font-medium">Model ±1 wk</th>
+                        <th className="px-3 py-1.5 font-medium">Model MAE</th>
+                        <th className="px-3 py-1.5 font-medium">Baseline ±1 wk</th>
+                        <th className="px-3 py-1.5 font-medium">Baseline MAE</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border)]">
+                      {seasonEntries.map(([season, sm]) => (
+                        <tr key={season}>
+                          <td className="px-3 py-1.5 font-medium text-[var(--text)]">{season}</td>
+                          <td className="px-3 py-1.5 font-mono">{sm.n}</td>
+                          <td className="px-3 py-1.5 font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+                            {formatPct(sm.model_within_1_week_rate)}
+                          </td>
+                          <td className="px-3 py-1.5 font-mono">{sm.model_mae_days.toFixed(2)} d</td>
+                          <td className="px-3 py-1.5 font-mono text-[var(--text-muted)]">
+                            {formatPct(sm.baseline_within_1_week_rate)}
+                          </td>
+                          <td className="px-3 py-1.5 font-mono text-[var(--text-muted)]">
+                            {sm.baseline_mae_days.toFixed(2)} d
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
             {m?.notes && <p className="text-xs text-[var(--text-muted)]">{m.notes}</p>}
           </div>
         )}
@@ -210,11 +263,15 @@ export default function MethodPage() {
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 text-xs">
           <div>
-            <h3 className="font-semibold text-[var(--text)]">Real in the pipeline</h3>
+            <h3 className="font-semibold text-[var(--text)]">Real in this prototype</h3>
             <ul className="mt-1 list-disc pl-4 space-y-1 text-[var(--text-muted)]">
               <li>
-                Sentinel-1 C-band RTC backscatter (VV, VH, VH/VV) pulled from Microsoft Planetary
-                Computer when <code>/data/</code> is generated by the Python pipeline.
+                Sentinel-1 C-band RTC backscatter (VV, VH, VH/VV, relative orbit 136 descending)
+                pulled from Microsoft Planetary Computer for all 120 fields (65 passes per field).
+              </li>
+              <li>
+                Field locations selected from ESA WorldCover cropland staying green in dry-season
+                Sentinel-2 imagery, with OpenStreetMap Nominatim village/taluka names.
               </li>
               <li>Esri World Imagery satellite basemap and Turf polygon area geometry.</li>
               <li>Browser GPS boundary capture and local Brix entry stored in localStorage.</li>
@@ -225,15 +282,13 @@ export default function MethodPage() {
             <ul className="mt-1 list-disc pl-4 space-y-1 text-[var(--text-muted)]">
               <li>
                 Partner sugar factory refractometer (Brix) readings and ground-truth ripe dates are
-                not yet collected and are marked <code>synthetic: true</code>.
+                not yet collected and are marked <code>synthetic: true</code> (
+                <code>synthetic_labels: true</code>).
               </li>
               <li>
-                Registered field boundaries are synthetic demo parcels around Baramati until
-                factory registration boundaries are onboarded.
-              </li>
-              <li>
-                When <code>/data/predictions.json</code> is absent, the dashboard loads bundled
-                development fixtures from <code>web/fixtures/data/</code>.
+                Field boundaries are approximate rectangles placed inside real cropland, and
+                registration metadata (farmer, planting date, season, variety) are marked{" "}
+                <code>synthetic: true</code>.
               </li>
               <li>
                 NISAR L/S-band data is not ingested yet; SMS sending requires a gateway integration.

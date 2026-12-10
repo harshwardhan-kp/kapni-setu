@@ -26,7 +26,7 @@ const ESRI_STYLE: maplibregl.StyleSpecification = {
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       ],
       tileSize: 256,
-      maxzoom: 17,
+      maxzoom: 16,
       attribution: "Imagery © Esri",
     },
   },
@@ -111,6 +111,7 @@ export function BoundaryCaptureMap({
       style: ESRI_STYLE,
       center: [74.5245, 18.1492], // Baramati / Malegaon Bk
       zoom: 15,
+      maxZoom: 18,
       attributionControl: false,
     });
 

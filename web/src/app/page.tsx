@@ -197,7 +197,7 @@ export default function HarvestBoardPage() {
             Model: <span className="font-mono">{data.predictions.model}</span>
           </span>
           <span>
-            Dataset: {data.usingFixtures ? "Local fixtures (web/fixtures/data)" : "/data/predictions.json"}
+            Dataset: {data.usingFixtures ? "Local fixtures (web/fixtures/data)" : `/data/predictions.json (${data.fields.length} fields)`}
           </span>
         </div>
       </section>

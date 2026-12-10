@@ -209,7 +209,10 @@ export function BrixChart({
                 tick={{ fontSize: 11, fill: "var(--text-muted)" }}
               />
               <YAxis
-                domain={[12, 21]}
+                domain={[
+                  (dataMin: number) => Math.min(11, Math.floor(dataMin - 1)),
+                  (dataMax: number) => Math.max(20, Math.ceil(dataMax + 1)),
+                ]}
                 tick={{ fontSize: 11, fill: "var(--text-muted)" }}
                 unit="°"
               />
@@ -259,7 +262,7 @@ export function BrixChart({
                 strokeDasharray="4 4"
                 label={{
                   value: `Baseline (${formatShortDate(baselineDate)})`,
-                  position: "insideTopRight",
+                  position: "insideBottomRight",
                   fill: "var(--text-muted)",
                   fontSize: 11,
                 }}
