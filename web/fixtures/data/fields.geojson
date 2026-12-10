@@ -1,0 +1,341 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.523975,
+              18.148775
+            ],
+            [
+              74.525145,
+              18.148823
+            ],
+            [
+              74.525025,
+              18.149625
+            ],
+            [
+              74.523915,
+              18.149589
+            ],
+            [
+              74.523975,
+              18.148775
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "F001",
+        "name": "Field F001",
+        "village": "Malegaon Bk",
+        "taluka": "Baramati",
+        "farmer": "Demo farmer 1",
+        "area_ha": 1.09,
+        "season": "Adsali",
+        "planting_date": "2025-07-22",
+        "variety": "Co 86032",
+        "synthetic": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.492175,
+              18.158925
+            ],
+            [
+              74.493545,
+              18.158973
+            ],
+            [
+              74.493425,
+              18.159875
+            ],
+            [
+              74.492115,
+              18.159839
+            ],
+            [
+              74.492175,
+              18.158925
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "F002",
+        "name": "Field F002",
+        "village": "Pandare",
+        "taluka": "Baramati",
+        "farmer": "Demo farmer 2",
+        "area_ha": 1.43,
+        "season": "Adsali",
+        "planting_date": "2025-08-02",
+        "variety": "Co 86032",
+        "synthetic": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.454725,
+              18.12421
+            ],
+            [
+              74.455795,
+              18.124258
+            ],
+            [
+              74.455675,
+              18.12499
+            ],
+            [
+              74.454665,
+              18.124954
+            ],
+            [
+              74.454725,
+              18.12421
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "F003",
+        "name": "Field F003",
+        "village": "Someshwar",
+        "taluka": "Baramati",
+        "farmer": "Demo farmer 3",
+        "area_ha": 0.91,
+        "season": "Adsali",
+        "planting_date": "2025-08-14",
+        "variety": "CoM 0265",
+        "synthetic": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.54354,
+              18.11736
+            ],
+            [
+              74.54478,
+              18.117408
+            ],
+            [
+              74.54466,
+              18.11824
+            ],
+            [
+              74.54348,
+              18.118204
+            ],
+            [
+              74.54354,
+              18.11736
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "F004",
+        "name": "Field F004",
+        "village": "Sangavi",
+        "taluka": "Baramati",
+        "farmer": "Demo farmer 4",
+        "area_ha": 1.2,
+        "season": "Pre-seasonal",
+        "planting_date": "2025-10-18",
+        "variety": "Co 86032",
+        "synthetic": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.53036,
+              18.14414
+            ],
+            [
+              74.53136,
+              18.144188
+            ],
+            [
+              74.53124,
+              18.14486
+            ],
+            [
+              74.5303,
+              18.144824
+            ],
+            [
+              74.53036,
+              18.14414
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "F005",
+        "name": "Field F005",
+        "village": "Malegaon Bk",
+        "taluka": "Baramati",
+        "farmer": "Demo farmer 5",
+        "area_ha": 0.78,
+        "season": "Pre-seasonal",
+        "planting_date": "2025-10-28",
+        "variety": "CoVSI 9805",
+        "synthetic": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.38145,
+              18.23405
+            ],
+            [
+              74.38287,
+              18.234098
+            ],
+            [
+              74.38275,
+              18.23495
+            ],
+            [
+              74.38139,
+              18.234914
+            ],
+            [
+              74.38145,
+              18.23405
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "F006",
+        "name": "Field F006",
+        "village": "Supa",
+        "taluka": "Baramati",
+        "farmer": "Demo farmer 6",
+        "area_ha": 1.4,
+        "season": "Pre-seasonal",
+        "planting_date": "2025-11-12",
+        "variety": "Co 86032",
+        "synthetic": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.32086,
+              18.27678
+            ],
+            [
+              74.32206,
+              18.276828
+            ],
+            [
+              74.32194,
+              18.27762
+            ],
+            [
+              74.3208,
+              18.277584
+            ],
+            [
+              74.32086,
+              18.27678
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "F007",
+        "name": "Field F007",
+        "village": "Morgaon",
+        "taluka": "Purandar",
+        "farmer": "Demo farmer 7",
+        "area_ha": 1.1,
+        "season": "Suru",
+        "planting_date": "2026-01-15",
+        "variety": "CoM 0265",
+        "synthetic": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.65061,
+              18.09804
+            ],
+            [
+              74.65191,
+              18.098088
+            ],
+            [
+              74.65179,
+              18.09896
+            ],
+            [
+              74.65055,
+              18.098924
+            ],
+            [
+              74.65061,
+              18.09804
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "F008",
+        "name": "Field F008",
+        "village": "Kalamb",
+        "taluka": "Indapur",
+        "farmer": "Demo farmer 8",
+        "area_ha": 1.31,
+        "season": "Suru",
+        "planting_date": "2026-02-10",
+        "variety": "Co 86032",
+        "synthetic": true
+      }
+    }
+  ]
+}

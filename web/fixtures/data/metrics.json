@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-10T12:00:00Z",
+  "synthetic_labels": true,
+  "n_fields": 8,
+  "model_name": "Seasonal SAR Curve (fixture)",
+  "baseline_name": "Planting-date schedule",
+  "within_1_week_rate": 0.75,
+  "baseline_within_1_week_rate": 0.38,
+  "mae_days": 5.8,
+  "baseline_mae_days": 18.4,
+  "notes": "Fixture backtest metrics on 8 synthetic Baramati-area fields for UI development."
+}

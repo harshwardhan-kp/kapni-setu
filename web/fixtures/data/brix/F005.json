@@ -1,0 +1,19 @@
+{
+  "id": "F005",
+  "synthetic": true,
+  "cutting_level_brix": 18,
+  "readings": [
+    {
+      "date": "2026-11-04",
+      "brix": 15.1
+    },
+    {
+      "date": "2026-11-26",
+      "brix": 16.4
+    },
+    {
+      "date": "2026-12-05",
+      "brix": 16.9
+    }
+  ]
+}

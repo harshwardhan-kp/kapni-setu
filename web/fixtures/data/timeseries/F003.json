@@ -1,0 +1,327 @@
+{
+  "id": "F003",
+  "source": "Sentinel-1 RTC (Microsoft Planetary Computer) — fixture",
+  "synthetic": true,
+  "points": [
+    {
+      "date": "2025-08-19",
+      "vv_db": -9.81,
+      "vh_db": -17.44,
+      "ratio_db": -7.63,
+      "orbit": "descending",
+      "n_pixels": 94
+    },
+    {
+      "date": "2025-08-31",
+      "vv_db": -10.46,
+      "vh_db": -17.88,
+      "ratio_db": -7.42,
+      "orbit": "ascending",
+      "n_pixels": 95
+    },
+    {
+      "date": "2025-09-12",
+      "vv_db": -9.82,
+      "vh_db": -17.35,
+      "ratio_db": -7.53,
+      "orbit": "descending",
+      "n_pixels": 96
+    },
+    {
+      "date": "2025-09-24",
+      "vv_db": -9.9,
+      "vh_db": -16.97,
+      "ratio_db": -7.07,
+      "orbit": "ascending",
+      "n_pixels": 97
+    },
+    {
+      "date": "2025-10-06",
+      "vv_db": -9.34,
+      "vh_db": -16.49,
+      "ratio_db": -7.15,
+      "orbit": "descending",
+      "n_pixels": 98
+    },
+    {
+      "date": "2025-10-18",
+      "vv_db": -10,
+      "vh_db": -16.95,
+      "ratio_db": -6.95,
+      "orbit": "ascending",
+      "n_pixels": 99
+    },
+    {
+      "date": "2025-10-30",
+      "vv_db": -9.27,
+      "vh_db": -16.26,
+      "ratio_db": -6.99,
+      "orbit": "descending",
+      "n_pixels": 100
+    },
+    {
+      "date": "2025-11-11",
+      "vv_db": -9.52,
+      "vh_db": -16.05,
+      "ratio_db": -6.53,
+      "orbit": "ascending",
+      "n_pixels": 101
+    },
+    {
+      "date": "2025-11-23",
+      "vv_db": -9.07,
+      "vh_db": -15.76,
+      "ratio_db": -6.69,
+      "orbit": "descending",
+      "n_pixels": 102
+    },
+    {
+      "date": "2025-12-05",
+      "vv_db": -9.85,
+      "vh_db": -16.29,
+      "ratio_db": -6.44,
+      "orbit": "ascending",
+      "n_pixels": 103
+    },
+    {
+      "date": "2025-12-17",
+      "vv_db": -9.01,
+      "vh_db": -15.45,
+      "ratio_db": -6.44,
+      "orbit": "descending",
+      "n_pixels": 104
+    },
+    {
+      "date": "2025-12-29",
+      "vv_db": -9.25,
+      "vh_db": -15.32,
+      "ratio_db": -6.07,
+      "orbit": "ascending",
+      "n_pixels": 105
+    },
+    {
+      "date": "2026-01-10",
+      "vv_db": -9.09,
+      "vh_db": -15.35,
+      "ratio_db": -6.26,
+      "orbit": "descending",
+      "n_pixels": 106
+    },
+    {
+      "date": "2026-01-22",
+      "vv_db": -9.59,
+      "vh_db": -15.6,
+      "ratio_db": -6.01,
+      "orbit": "ascending",
+      "n_pixels": 72
+    },
+    {
+      "date": "2026-02-03",
+      "vv_db": -8.85,
+      "vh_db": -14.83,
+      "ratio_db": -5.98,
+      "orbit": "descending",
+      "n_pixels": 73
+    },
+    {
+      "date": "2026-02-15",
+      "vv_db": -9.25,
+      "vh_db": -14.95,
+      "ratio_db": -5.7,
+      "orbit": "ascending",
+      "n_pixels": 74
+    },
+    {
+      "date": "2026-02-27",
+      "vv_db": -8.98,
+      "vh_db": -14.94,
+      "ratio_db": -5.96,
+      "orbit": "descending",
+      "n_pixels": 75
+    },
+    {
+      "date": "2026-03-11",
+      "vv_db": -9.4,
+      "vh_db": -15.07,
+      "ratio_db": -5.67,
+      "orbit": "ascending",
+      "n_pixels": 76
+    },
+    {
+      "date": "2026-03-23",
+      "vv_db": -8.57,
+      "vh_db": -14.26,
+      "ratio_db": -5.69,
+      "orbit": "descending",
+      "n_pixels": 77
+    },
+    {
+      "date": "2026-04-04",
+      "vv_db": -9.11,
+      "vh_db": -14.62,
+      "ratio_db": -5.51,
+      "orbit": "ascending",
+      "n_pixels": 78
+    },
+    {
+      "date": "2026-04-16",
+      "vv_db": -8.81,
+      "vh_db": -14.6,
+      "ratio_db": -5.79,
+      "orbit": "descending",
+      "n_pixels": 79
+    },
+    {
+      "date": "2026-04-28",
+      "vv_db": -9.09,
+      "vh_db": -14.56,
+      "ratio_db": -5.47,
+      "orbit": "ascending",
+      "n_pixels": 80
+    },
+    {
+      "date": "2026-05-10",
+      "vv_db": -8.25,
+      "vh_db": -13.84,
+      "ratio_db": -5.59,
+      "orbit": "descending",
+      "n_pixels": 81
+    },
+    {
+      "date": "2026-05-22",
+      "vv_db": -8.98,
+      "vh_db": -14.47,
+      "ratio_db": -5.49,
+      "orbit": "ascending",
+      "n_pixels": 82
+    },
+    {
+      "date": "2026-06-03",
+      "vv_db": -8.43,
+      "vh_db": -14.21,
+      "ratio_db": -5.78,
+      "orbit": "descending",
+      "n_pixels": 83
+    },
+    {
+      "date": "2026-06-15",
+      "vv_db": -8.66,
+      "vh_db": -14.12,
+      "ratio_db": -5.46,
+      "orbit": "ascending",
+      "n_pixels": 84
+    },
+    {
+      "date": "2026-06-27",
+      "vv_db": -8.11,
+      "vh_db": -13.76,
+      "ratio_db": -5.65,
+      "orbit": "descending",
+      "n_pixels": 85
+    },
+    {
+      "date": "2026-07-09",
+      "vv_db": -8.75,
+      "vh_db": -14.39,
+      "ratio_db": -5.64,
+      "orbit": "ascending",
+      "n_pixels": 86
+    },
+    {
+      "date": "2026-07-21",
+      "vv_db": -8.27,
+      "vh_db": -14.13,
+      "ratio_db": -5.86,
+      "orbit": "descending",
+      "n_pixels": 87
+    },
+    {
+      "date": "2026-08-02",
+      "vv_db": -8.39,
+      "vh_db": -13.99,
+      "ratio_db": -5.6,
+      "orbit": "ascending",
+      "n_pixels": 88
+    },
+    {
+      "date": "2026-08-14",
+      "vv_db": -8.03,
+      "vh_db": -13.91,
+      "ratio_db": -5.88,
+      "orbit": "descending",
+      "n_pixels": 89
+    },
+    {
+      "date": "2026-08-26",
+      "vv_db": -8.85,
+      "vh_db": -14.7,
+      "ratio_db": -5.85,
+      "orbit": "ascending",
+      "n_pixels": 90
+    },
+    {
+      "date": "2026-09-07",
+      "vv_db": -8.21,
+      "vh_db": -14.26,
+      "ratio_db": -6.05,
+      "orbit": "descending",
+      "n_pixels": 91
+    },
+    {
+      "date": "2026-09-19",
+      "vv_db": -8.56,
+      "vh_db": -14.38,
+      "ratio_db": -5.82,
+      "orbit": "ascending",
+      "n_pixels": 92
+    },
+    {
+      "date": "2026-10-01",
+      "vv_db": -8.4,
+      "vh_db": -14.58,
+      "ratio_db": -6.18,
+      "orbit": "descending",
+      "n_pixels": 93
+    },
+    {
+      "date": "2026-10-13",
+      "vv_db": -9.12,
+      "vh_db": -15.22,
+      "ratio_db": -6.1,
+      "orbit": "ascending",
+      "n_pixels": 94
+    },
+    {
+      "date": "2026-10-25",
+      "vv_db": -8.36,
+      "vh_db": -14.55,
+      "ratio_db": -6.19,
+      "orbit": "descending",
+      "n_pixels": 95
+    },
+    {
+      "date": "2026-11-06",
+      "vv_db": -8.88,
+      "vh_db": -14.8,
+      "ratio_db": -5.92,
+      "orbit": "ascending",
+      "n_pixels": 96
+    },
+    {
+      "date": "2026-11-18",
+      "vv_db": -8.67,
+      "vh_db": -14.92,
+      "ratio_db": -6.25,
+      "orbit": "descending",
+      "n_pixels": 97
+    },
+    {
+      "date": "2026-11-30",
+      "vv_db": -9.2,
+      "vh_db": -15.25,
+      "ratio_db": -6.05,
+      "orbit": "ascending",
+      "n_pixels": 98
+    }
+  ]
+}
