@@ -7,3 +7,5 @@ pipeline/.cache/
 .env*
 !.env.example
 .agy-logs/
+docs/sprint1/deck.pdf
+.claude/
