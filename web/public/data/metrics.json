@@ -1,0 +1,42 @@
+{
+ "generated_at": "2026-12-10T15:13:20Z",
+ "as_of": "2026-12-10",
+ "synthetic_labels": true,
+ "evaluation": "5-fold leave-fields-out cross-validation",
+ "n_fields": 120,
+ "within_days_threshold": 7,
+ "model": {
+  "name": "Quantile regression (Sentinel-1 + season/age)",
+  "within_1_week_rate": 0.775,
+  "mae_days": 4.88,
+  "interval_coverage_80": 0.8167
+ },
+ "baseline": {
+  "name": "Planting-date schedule (Adsali 16.5m, Pre-seasonal 14.5m, Suru 12m)",
+  "within_1_week_rate": 0.35,
+  "mae_days": 13.82
+ },
+ "by_season": {
+  "Adsali": {
+   "n": 96,
+   "model_within_1_week_rate": 0.7917,
+   "model_mae_days": 4.77,
+   "baseline_within_1_week_rate": 0.3854,
+   "baseline_mae_days": 12.6
+  },
+  "Pre-seasonal": {
+   "n": 7,
+   "model_within_1_week_rate": 0.7143,
+   "model_mae_days": 5.0,
+   "baseline_within_1_week_rate": 0.1429,
+   "baseline_mae_days": 21.86
+  },
+  "Suru": {
+   "n": 17,
+   "model_within_1_week_rate": 0.7059,
+   "model_mae_days": 5.41,
+   "baseline_within_1_week_rate": 0.2353,
+   "baseline_mae_days": 17.35
+  }
+ }
+}

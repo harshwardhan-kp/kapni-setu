@@ -1,0 +1,852 @@
+{
+ "synthetic": true,
+ "note": "Synthetic ground truth used only to generate Brix readings and to score the backtest. Not measured. See docs/method.md.",
+ "generator": {
+  "canopy_link": 0.6,
+  "management_sd_days": 5.0,
+  "measurement_sd_brix": 0.35,
+  "seed": 1464
+ },
+ "fields": {
+  "F001": {
+   "ripe_age_days": 508,
+   "ripe_date": "2026-12-11",
+   "canopy_anomaly_days": 12.0,
+   "b_min": 12.15,
+   "b_max": 22.56
+  },
+  "F002": {
+   "ripe_age_days": 493,
+   "ripe_date": "2026-12-18",
+   "canopy_anomaly_days": -10.0,
+   "b_min": 12.33,
+   "b_max": 22.01
+  },
+  "F003": {
+   "ripe_age_days": 496,
+   "ripe_date": "2026-11-17",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 11.49,
+   "b_max": 22.14
+  },
+  "F004": {
+   "ripe_age_days": 530,
+   "ripe_date": "2026-11-25",
+   "canopy_anomaly_days": 50.0,
+   "b_min": 11.72,
+   "b_max": 22.91
+  },
+  "F005": {
+   "ripe_age_days": 504,
+   "ripe_date": "2026-12-20",
+   "canopy_anomaly_days": 11.0,
+   "b_min": 12.55,
+   "b_max": 22.82
+  },
+  "F006": {
+   "ripe_age_days": 540,
+   "ripe_date": "2027-01-20",
+   "canopy_anomaly_days": 52.0,
+   "b_min": 12.44,
+   "b_max": 22.72
+  },
+  "F007": {
+   "ripe_age_days": 502,
+   "ripe_date": "2026-12-21",
+   "canopy_anomaly_days": -4.0,
+   "b_min": 12.17,
+   "b_max": 22.5
+  },
+  "F008": {
+   "ripe_age_days": 510,
+   "ripe_date": "2026-12-17",
+   "canopy_anomaly_days": -4.0,
+   "b_min": 11.45,
+   "b_max": 23.0
+  },
+  "F009": {
+   "ripe_age_days": 492,
+   "ripe_date": "2026-11-27",
+   "canopy_anomaly_days": -2.0,
+   "b_min": 12.59,
+   "b_max": 22.68
+  },
+  "F010": {
+   "ripe_age_days": 498,
+   "ripe_date": "2026-12-26",
+   "canopy_anomaly_days": -1.0,
+   "b_min": 11.64,
+   "b_max": 23.14
+  },
+  "F011": {
+   "ripe_age_days": 499,
+   "ripe_date": "2026-12-26",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 11.66,
+   "b_max": 22.52
+  },
+  "F012": {
+   "ripe_age_days": 513,
+   "ripe_date": "2026-12-28",
+   "canopy_anomaly_days": 12.0,
+   "b_min": 12.28,
+   "b_max": 22.52
+  },
+  "F013": {
+   "ripe_age_days": 492,
+   "ripe_date": "2027-01-11",
+   "canopy_anomaly_days": -23.0,
+   "b_min": 12.15,
+   "b_max": 22.98
+  },
+  "F014": {
+   "ripe_age_days": 513,
+   "ripe_date": "2026-12-23",
+   "canopy_anomaly_days": 5.0,
+   "b_min": 11.75,
+   "b_max": 22.27
+  },
+  "F015": {
+   "ripe_age_days": 496,
+   "ripe_date": "2026-12-30",
+   "canopy_anomaly_days": -7.0,
+   "b_min": 12.79,
+   "b_max": 22.62
+  },
+  "F016": {
+   "ripe_age_days": 516,
+   "ripe_date": "2026-12-18",
+   "canopy_anomaly_days": 25.0,
+   "b_min": 12.91,
+   "b_max": 22.64
+  },
+  "F017": {
+   "ripe_age_days": 517,
+   "ripe_date": "2026-12-10",
+   "canopy_anomaly_days": 22.0,
+   "b_min": 11.74,
+   "b_max": 23.27
+  },
+  "F018": {
+   "ripe_age_days": 476,
+   "ripe_date": "2026-12-09",
+   "canopy_anomaly_days": -30.0,
+   "b_min": 12.94,
+   "b_max": 22.78
+  },
+  "F019": {
+   "ripe_age_days": 551,
+   "ripe_date": "2027-03-03",
+   "canopy_anomaly_days": 60.0,
+   "b_min": 12.17,
+   "b_max": 21.89
+  },
+  "F020": {
+   "ripe_age_days": 482,
+   "ripe_date": "2026-12-03",
+   "canopy_anomaly_days": -18.0,
+   "b_min": 11.2,
+   "b_max": 22.67
+  },
+  "F021": {
+   "ripe_age_days": 509,
+   "ripe_date": "2027-01-05",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 11.81,
+   "b_max": 22.62
+  },
+  "F022": {
+   "ripe_age_days": 501,
+   "ripe_date": "2026-12-30",
+   "canopy_anomaly_days": -14.0,
+   "b_min": 11.86,
+   "b_max": 22.73
+  },
+  "F023": {
+   "ripe_age_days": 502,
+   "ripe_date": "2027-01-10",
+   "canopy_anomaly_days": -12.0,
+   "b_min": 12.2,
+   "b_max": 22.29
+  },
+  "F024": {
+   "ripe_age_days": 498,
+   "ripe_date": "2027-01-01",
+   "canopy_anomaly_days": -19.0,
+   "b_min": 11.89,
+   "b_max": 22.95
+  },
+  "F025": {
+   "ripe_age_days": 512,
+   "ripe_date": "2027-01-02",
+   "canopy_anomaly_days": 6.0,
+   "b_min": 12.12,
+   "b_max": 22.53
+  },
+  "F026": {
+   "ripe_age_days": 513,
+   "ripe_date": "2026-12-24",
+   "canopy_anomaly_days": 4.0,
+   "b_min": 12.72,
+   "b_max": 22.61
+  },
+  "F027": {
+   "ripe_age_days": 488,
+   "ripe_date": "2026-11-22",
+   "canopy_anomaly_days": -13.0,
+   "b_min": 12.35,
+   "b_max": 22.87
+  },
+  "F028": {
+   "ripe_age_days": 528,
+   "ripe_date": "2026-12-23",
+   "canopy_anomaly_days": 32.0,
+   "b_min": 11.66,
+   "b_max": 22.17
+  },
+  "F029": {
+   "ripe_age_days": 496,
+   "ripe_date": "2026-12-27",
+   "canopy_anomaly_days": -4.0,
+   "b_min": 11.93,
+   "b_max": 22.27
+  },
+  "F030": {
+   "ripe_age_days": 409,
+   "ripe_date": "2027-04-28",
+   "canopy_anomaly_days": 60.0,
+   "b_min": 11.43,
+   "b_max": 22.02
+  },
+  "F031": {
+   "ripe_age_days": 488,
+   "ripe_date": "2026-12-17",
+   "canopy_anomaly_days": -26.0,
+   "b_min": 12.24,
+   "b_max": 22.58
+  },
+  "F032": {
+   "ripe_age_days": 505,
+   "ripe_date": "2026-12-25",
+   "canopy_anomaly_days": -5.0,
+   "b_min": 11.72,
+   "b_max": 22.31
+  },
+  "F033": {
+   "ripe_age_days": 494,
+   "ripe_date": "2026-12-19",
+   "canopy_anomaly_days": -22.0,
+   "b_min": 12.23,
+   "b_max": 22.65
+  },
+  "F034": {
+   "ripe_age_days": 480,
+   "ripe_date": "2026-12-09",
+   "canopy_anomaly_days": -14.0,
+   "b_min": 12.07,
+   "b_max": 21.55
+  },
+  "F035": {
+   "ripe_age_days": 514,
+   "ripe_date": "2027-01-23",
+   "canopy_anomaly_days": 23.0,
+   "b_min": 10.95,
+   "b_max": 22.79
+  },
+  "F036": {
+   "ripe_age_days": 489,
+   "ripe_date": "2026-12-05",
+   "canopy_anomaly_days": -1.0,
+   "b_min": 11.94,
+   "b_max": 22.47
+  },
+  "F037": {
+   "ripe_age_days": 531,
+   "ripe_date": "2027-02-05",
+   "canopy_anomaly_days": 60.0,
+   "b_min": 11.55,
+   "b_max": 22.93
+  },
+  "F038": {
+   "ripe_age_days": 490,
+   "ripe_date": "2027-01-02",
+   "canopy_anomaly_days": -16.0,
+   "b_min": 12.55,
+   "b_max": 23.51
+  },
+  "F039": {
+   "ripe_age_days": 516,
+   "ripe_date": "2026-12-09",
+   "canopy_anomaly_days": 22.0,
+   "b_min": 11.06,
+   "b_max": 22.59
+  },
+  "F040": {
+   "ripe_age_days": 511,
+   "ripe_date": "2026-12-27",
+   "canopy_anomaly_days": -1.0,
+   "b_min": 10.77,
+   "b_max": 22.39
+  },
+  "F041": {
+   "ripe_age_days": 508,
+   "ripe_date": "2026-12-28",
+   "canopy_anomaly_days": 7.0,
+   "b_min": 12.19,
+   "b_max": 21.96
+  },
+  "F042": {
+   "ripe_age_days": 492,
+   "ripe_date": "2026-12-25",
+   "canopy_anomaly_days": -18.0,
+   "b_min": 12.52,
+   "b_max": 22.13
+  },
+  "F043": {
+   "ripe_age_days": 482,
+   "ripe_date": "2026-12-31",
+   "canopy_anomaly_days": -22.0,
+   "b_min": 12.32,
+   "b_max": 22.78
+  },
+  "F044": {
+   "ripe_age_days": 482,
+   "ripe_date": "2026-12-26",
+   "canopy_anomaly_days": -17.0,
+   "b_min": 11.63,
+   "b_max": 22.45
+  },
+  "F045": {
+   "ripe_age_days": 500,
+   "ripe_date": "2026-12-26",
+   "canopy_anomaly_days": 1.0,
+   "b_min": 11.6,
+   "b_max": 22.86
+  },
+  "F046": {
+   "ripe_age_days": 505,
+   "ripe_date": "2027-01-01",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 11.37,
+   "b_max": 22.67
+  },
+  "F047": {
+   "ripe_age_days": 501,
+   "ripe_date": "2026-12-29",
+   "canopy_anomaly_days": -1.0,
+   "b_min": 11.63,
+   "b_max": 22.54
+  },
+  "F048": {
+   "ripe_age_days": 515,
+   "ripe_date": "2026-12-08",
+   "canopy_anomaly_days": 22.0,
+   "b_min": 12.02,
+   "b_max": 22.47
+  },
+  "F049": {
+   "ripe_age_days": 485,
+   "ripe_date": "2026-12-28",
+   "canopy_anomaly_days": -16.0,
+   "b_min": 12.6,
+   "b_max": 22.23
+  },
+  "F050": {
+   "ripe_age_days": 525,
+   "ripe_date": "2026-12-27",
+   "canopy_anomaly_days": 37.0,
+   "b_min": 12.45,
+   "b_max": 22.41
+  },
+  "F051": {
+   "ripe_age_days": 485,
+   "ripe_date": "2026-12-18",
+   "canopy_anomaly_days": -18.0,
+   "b_min": 11.54,
+   "b_max": 22.35
+  },
+  "F052": {
+   "ripe_age_days": 510,
+   "ripe_date": "2027-01-06",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 12.21,
+   "b_max": 22.39
+  },
+  "F053": {
+   "ripe_age_days": 501,
+   "ripe_date": "2026-11-30",
+   "canopy_anomaly_days": 4.0,
+   "b_min": 12.17,
+   "b_max": 22.92
+  },
+  "F054": {
+   "ripe_age_days": 531,
+   "ripe_date": "2026-12-08",
+   "canopy_anomaly_days": 50.0,
+   "b_min": 12.49,
+   "b_max": 22.99
+  },
+  "F055": {
+   "ripe_age_days": 505,
+   "ripe_date": "2026-12-04",
+   "canopy_anomaly_days": -8.0,
+   "b_min": 11.31,
+   "b_max": 22.5
+  },
+  "F056": {
+   "ripe_age_days": 510,
+   "ripe_date": "2027-01-08",
+   "canopy_anomaly_days": -2.0,
+   "b_min": 11.64,
+   "b_max": 22.73
+  },
+  "F057": {
+   "ripe_age_days": 497,
+   "ripe_date": "2027-01-02",
+   "canopy_anomaly_days": -9.0,
+   "b_min": 11.3,
+   "b_max": 22.44
+  },
+  "F058": {
+   "ripe_age_days": 517,
+   "ripe_date": "2026-12-29",
+   "canopy_anomaly_days": 15.0,
+   "b_min": 11.49,
+   "b_max": 22.94
+  },
+  "F059": {
+   "ripe_age_days": 505,
+   "ripe_date": "2026-12-19",
+   "canopy_anomaly_days": 1.0,
+   "b_min": 11.99,
+   "b_max": 21.89
+  },
+  "F060": {
+   "ripe_age_days": 528,
+   "ripe_date": "2027-01-14",
+   "canopy_anomaly_days": 34.0,
+   "b_min": 11.66,
+   "b_max": 22.29
+  },
+  "F061": {
+   "ripe_age_days": 517,
+   "ripe_date": "2026-11-01",
+   "canopy_anomaly_days": 25.0,
+   "b_min": 11.9,
+   "b_max": 22.65
+  },
+  "F062": {
+   "ripe_age_days": 484,
+   "ripe_date": "2026-12-11",
+   "canopy_anomaly_days": -12.0,
+   "b_min": 12.35,
+   "b_max": 22.16
+  },
+  "F063": {
+   "ripe_age_days": 508,
+   "ripe_date": "2026-12-18",
+   "canopy_anomaly_days": 17.0,
+   "b_min": 12.26,
+   "b_max": 22.8
+  },
+  "F064": {
+   "ripe_age_days": 482,
+   "ripe_date": "2026-12-06",
+   "canopy_anomaly_days": -33.0,
+   "b_min": 12.56,
+   "b_max": 23.3
+  },
+  "F065": {
+   "ripe_age_days": 492,
+   "ripe_date": "2026-12-16",
+   "canopy_anomaly_days": -21.0,
+   "b_min": 12.1,
+   "b_max": 22.33
+  },
+  "F066": {
+   "ripe_age_days": 499,
+   "ripe_date": "2026-12-28",
+   "canopy_anomaly_days": -2.0,
+   "b_min": 11.35,
+   "b_max": 22.67
+  },
+  "F067": {
+   "ripe_age_days": 508,
+   "ripe_date": "2026-12-22",
+   "canopy_anomaly_days": 1.0,
+   "b_min": 12.17,
+   "b_max": 22.48
+  },
+  "F068": {
+   "ripe_age_days": 501,
+   "ripe_date": "2026-12-04",
+   "canopy_anomaly_days": 12.0,
+   "b_min": 11.82,
+   "b_max": 22.24
+  },
+  "F069": {
+   "ripe_age_days": 511,
+   "ripe_date": "2026-12-10",
+   "canopy_anomaly_days": 28.0,
+   "b_min": 11.97,
+   "b_max": 21.95
+  },
+  "F070": {
+   "ripe_age_days": 495,
+   "ripe_date": "2026-12-19",
+   "canopy_anomaly_days": -9.0,
+   "b_min": 11.64,
+   "b_max": 22.27
+  },
+  "F071": {
+   "ripe_age_days": 499,
+   "ripe_date": "2027-01-10",
+   "canopy_anomaly_days": -15.0,
+   "b_min": 11.06,
+   "b_max": 22.79
+  },
+  "F072": {
+   "ripe_age_days": 483,
+   "ripe_date": "2027-01-04",
+   "canopy_anomaly_days": -25.0,
+   "b_min": 12.11,
+   "b_max": 23.19
+  },
+  "F073": {
+   "ripe_age_days": 484,
+   "ripe_date": "2026-12-29",
+   "canopy_anomaly_days": -18.0,
+   "b_min": 11.79,
+   "b_max": 22.64
+  },
+  "F074": {
+   "ripe_age_days": 533,
+   "ripe_date": "2026-12-31",
+   "canopy_anomaly_days": 41.0,
+   "b_min": 11.84,
+   "b_max": 22.74
+  },
+  "F075": {
+   "ripe_age_days": 516,
+   "ripe_date": "2027-01-23",
+   "canopy_anomaly_days": 13.0,
+   "b_min": 11.17,
+   "b_max": 22.52
+  },
+  "F076": {
+   "ripe_age_days": 475,
+   "ripe_date": "2027-02-12",
+   "canopy_anomaly_days": 47.0,
+   "b_min": 11.72,
+   "b_max": 21.88
+  },
+  "F077": {
+   "ripe_age_days": 510,
+   "ripe_date": "2026-12-31",
+   "canopy_anomaly_days": 6.0,
+   "b_min": 12.1,
+   "b_max": 22.93
+  },
+  "F078": {
+   "ripe_age_days": 548,
+   "ripe_date": "2026-12-04",
+   "canopy_anomaly_days": 60.0,
+   "b_min": 12.89,
+   "b_max": 22.26
+  },
+  "F079": {
+   "ripe_age_days": 499,
+   "ripe_date": "2026-12-18",
+   "canopy_anomaly_days": -4.0,
+   "b_min": 12.04,
+   "b_max": 22.83
+  },
+  "F080": {
+   "ripe_age_days": 364,
+   "ripe_date": "2027-01-13",
+   "canopy_anomaly_days": 7.0,
+   "b_min": 12.16,
+   "b_max": 21.72
+  },
+  "F081": {
+   "ripe_age_days": 366,
+   "ripe_date": "2027-03-11",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 12.49,
+   "b_max": 22.53
+  },
+  "F082": {
+   "ripe_age_days": 363,
+   "ripe_date": "2027-03-18",
+   "canopy_anomaly_days": 2.0,
+   "b_min": 11.64,
+   "b_max": 22.33
+  },
+  "F083": {
+   "ripe_age_days": 382,
+   "ripe_date": "2027-02-20",
+   "canopy_anomaly_days": 35.0,
+   "b_min": 11.8,
+   "b_max": 22.21
+  },
+  "F084": {
+   "ripe_age_days": 510,
+   "ripe_date": "2026-12-26",
+   "canopy_anomaly_days": 11.0,
+   "b_min": 11.68,
+   "b_max": 22.4
+  },
+  "F085": {
+   "ripe_age_days": 398,
+   "ripe_date": "2027-02-18",
+   "canopy_anomaly_days": 41.0,
+   "b_min": 12.36,
+   "b_max": 21.61
+  },
+  "F086": {
+   "ripe_age_days": 351,
+   "ripe_date": "2027-03-17",
+   "canopy_anomaly_days": -21.0,
+   "b_min": 11.82,
+   "b_max": 22.52
+  },
+  "F087": {
+   "ripe_age_days": 417,
+   "ripe_date": "2027-01-21",
+   "canopy_anomaly_days": -60.0,
+   "b_min": 11.54,
+   "b_max": 22.35
+  },
+  "F088": {
+   "ripe_age_days": 413,
+   "ripe_date": "2027-02-08",
+   "canopy_anomaly_days": -35.0,
+   "b_min": 11.71,
+   "b_max": 21.69
+  },
+  "F089": {
+   "ripe_age_days": 489,
+   "ripe_date": "2026-12-04",
+   "canopy_anomaly_days": -12.0,
+   "b_min": 11.78,
+   "b_max": 21.71
+  },
+  "F090": {
+   "ripe_age_days": 500,
+   "ripe_date": "2026-12-09",
+   "canopy_anomaly_days": -6.0,
+   "b_min": 12.0,
+   "b_max": 22.47
+  },
+  "F091": {
+   "ripe_age_days": 509,
+   "ripe_date": "2026-11-29",
+   "canopy_anomaly_days": 13.0,
+   "b_min": 12.64,
+   "b_max": 23.63
+  },
+  "F092": {
+   "ripe_age_days": 543,
+   "ripe_date": "2027-01-20",
+   "canopy_anomaly_days": 60.0,
+   "b_min": 11.93,
+   "b_max": 22.5
+  },
+  "F093": {
+   "ripe_age_days": 501,
+   "ripe_date": "2026-12-16",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 12.08,
+   "b_max": 22.5
+  },
+  "F094": {
+   "ripe_age_days": 501,
+   "ripe_date": "2026-12-03",
+   "canopy_anomaly_days": 1.0,
+   "b_min": 11.93,
+   "b_max": 22.68
+  },
+  "F095": {
+   "ripe_age_days": 384,
+   "ripe_date": "2027-02-28",
+   "canopy_anomaly_days": 29.0,
+   "b_min": 12.17,
+   "b_max": 22.66
+  },
+  "F096": {
+   "ripe_age_days": 544,
+   "ripe_date": "2027-01-27",
+   "canopy_anomaly_days": 60.0,
+   "b_min": 12.7,
+   "b_max": 22.34
+  },
+  "F097": {
+   "ripe_age_days": 439,
+   "ripe_date": "2027-01-30",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 12.47,
+   "b_max": 22.84
+  },
+  "F098": {
+   "ripe_age_days": 376,
+   "ripe_date": "2027-03-22",
+   "canopy_anomaly_days": -1.0,
+   "b_min": 12.45,
+   "b_max": 22.65
+  },
+  "F099": {
+   "ripe_age_days": 481,
+   "ripe_date": "2026-11-28",
+   "canopy_anomaly_days": -14.0,
+   "b_min": 12.45,
+   "b_max": 21.93
+  },
+  "F100": {
+   "ripe_age_days": 490,
+   "ripe_date": "2026-12-27",
+   "canopy_anomaly_days": -22.0,
+   "b_min": 12.76,
+   "b_max": 22.45
+  },
+  "F101": {
+   "ripe_age_days": 499,
+   "ripe_date": "2026-12-16",
+   "canopy_anomaly_days": -2.0,
+   "b_min": 12.17,
+   "b_max": 22.44
+  },
+  "F102": {
+   "ripe_age_days": 539,
+   "ripe_date": "2027-02-05",
+   "canopy_anomaly_days": 60.0,
+   "b_min": 12.34,
+   "b_max": 21.95
+  },
+  "F103": {
+   "ripe_age_days": 474,
+   "ripe_date": "2027-02-11",
+   "canopy_anomaly_days": 47.0,
+   "b_min": 11.71,
+   "b_max": 22.47
+  },
+  "F104": {
+   "ripe_age_days": 344,
+   "ripe_date": "2027-01-24",
+   "canopy_anomaly_days": -48.0,
+   "b_min": 12.07,
+   "b_max": 22.29
+  },
+  "F105": {
+   "ripe_age_days": 523,
+   "ripe_date": "2027-01-12",
+   "canopy_anomaly_days": 31.0,
+   "b_min": 11.57,
+   "b_max": 22.8
+  },
+  "F106": {
+   "ripe_age_days": 497,
+   "ripe_date": "2026-12-24",
+   "canopy_anomaly_days": -12.0,
+   "b_min": 12.39,
+   "b_max": 22.13
+  },
+  "F107": {
+   "ripe_age_days": 400,
+   "ripe_date": "2027-02-23",
+   "canopy_anomaly_days": 38.0,
+   "b_min": 12.12,
+   "b_max": 21.33
+  },
+  "F108": {
+   "ripe_age_days": 496,
+   "ripe_date": "2026-11-29",
+   "canopy_anomaly_days": 0.0,
+   "b_min": 12.1,
+   "b_max": 22.59
+  },
+  "F109": {
+   "ripe_age_days": 496,
+   "ripe_date": "2026-12-10",
+   "canopy_anomaly_days": 1.0,
+   "b_min": 12.14,
+   "b_max": 22.34
+  },
+  "F110": {
+   "ripe_age_days": 500,
+   "ripe_date": "2026-12-30",
+   "canopy_anomaly_days": -15.0,
+   "b_min": 12.76,
+   "b_max": 22.92
+  },
+  "F111": {
+   "ripe_age_days": 339,
+   "ripe_date": "2027-01-12",
+   "canopy_anomaly_days": -29.0,
+   "b_min": 12.04,
+   "b_max": 22.74
+  },
+  "F112": {
+   "ripe_age_days": 373,
+   "ripe_date": "2027-01-21",
+   "canopy_anomaly_days": -4.0,
+   "b_min": 11.4,
+   "b_max": 21.96
+  },
+  "F113": {
+   "ripe_age_days": 512,
+   "ripe_date": "2026-12-14",
+   "canopy_anomaly_days": 1.0,
+   "b_min": 11.61,
+   "b_max": 22.98
+  },
+  "F114": {
+   "ripe_age_days": 488,
+   "ripe_date": "2026-12-27",
+   "canopy_anomaly_days": -24.0,
+   "b_min": 11.73,
+   "b_max": 22.53
+  },
+  "F115": {
+   "ripe_age_days": 421,
+   "ripe_date": "2027-02-12",
+   "canopy_anomaly_days": -31.0,
+   "b_min": 12.55,
+   "b_max": 22.47
+  },
+  "F116": {
+   "ripe_age_days": 342,
+   "ripe_date": "2026-12-24",
+   "canopy_anomaly_days": -43.0,
+   "b_min": 11.54,
+   "b_max": 22.0
+  },
+  "F117": {
+   "ripe_age_days": 453,
+   "ripe_date": "2027-03-13",
+   "canopy_anomaly_days": 20.0,
+   "b_min": 11.93,
+   "b_max": 22.8
+  },
+  "F118": {
+   "ripe_age_days": 342,
+   "ripe_date": "2027-01-30",
+   "canopy_anomaly_days": -44.0,
+   "b_min": 12.82,
+   "b_max": 22.82
+  },
+  "F119": {
+   "ripe_age_days": 360,
+   "ripe_date": "2027-01-24",
+   "canopy_anomaly_days": -20.0,
+   "b_min": 11.77,
+   "b_max": 23.3
+  },
+  "F120": {
+   "ripe_age_days": 377,
+   "ripe_date": "2027-01-21",
+   "canopy_anomaly_days": 12.0,
+   "b_min": 12.39,
+   "b_max": 23.11
+  }
+ }
+}
