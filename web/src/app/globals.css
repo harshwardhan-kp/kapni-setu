@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f6f2;
+  --surface: #ffffff;
+  --surface-subtle: #eeede6;
+  --border: #d9d6ca;
+  --text: #182018;
+  --text-muted: #525d51;
+  --accent: #225434;
+  --accent-fg: #ffffff;
+}
+
+.dark {
+  --bg: #111612;
+  --surface: #182019;
+  --surface-subtle: #202a21;
+  --border: #2e3b2f;
+  --text: #edf1ec;
+  --text-muted: #9dab9c;
+  --accent: #3d8b58;
+  --accent-fg: #ffffff;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-break-inside {
+    break-inside: avoid;
+  }
+}
