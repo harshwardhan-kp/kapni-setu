@@ -1,0 +1,207 @@
+{
+  "id": "F008",
+  "source": "Sentinel-1 RTC (Microsoft Planetary Computer) — fixture",
+  "synthetic": true,
+  "points": [
+    {
+      "date": "2026-02-15",
+      "vv_db": -10.43,
+      "vh_db": -17.93,
+      "ratio_db": -7.5,
+      "orbit": "descending",
+      "n_pixels": 79
+    },
+    {
+      "date": "2026-02-27",
+      "vv_db": -10.72,
+      "vh_db": -17.81,
+      "ratio_db": -7.09,
+      "orbit": "ascending",
+      "n_pixels": 80
+    },
+    {
+      "date": "2026-03-11",
+      "vv_db": -10.34,
+      "vh_db": -17.55,
+      "ratio_db": -7.21,
+      "orbit": "descending",
+      "n_pixels": 81
+    },
+    {
+      "date": "2026-03-23",
+      "vv_db": -10.56,
+      "vh_db": -17.34,
+      "ratio_db": -6.78,
+      "orbit": "ascending",
+      "n_pixels": 82
+    },
+    {
+      "date": "2026-04-04",
+      "vv_db": -9.55,
+      "vh_db": -16.23,
+      "ratio_db": -6.68,
+      "orbit": "descending",
+      "n_pixels": 83
+    },
+    {
+      "date": "2026-04-16",
+      "vv_db": -10,
+      "vh_db": -16.36,
+      "ratio_db": -6.36,
+      "orbit": "ascending",
+      "n_pixels": 84
+    },
+    {
+      "date": "2026-04-28",
+      "vv_db": -9.56,
+      "vh_db": -16.05,
+      "ratio_db": -6.49,
+      "orbit": "descending",
+      "n_pixels": 85
+    },
+    {
+      "date": "2026-05-10",
+      "vv_db": -9.56,
+      "vh_db": -15.64,
+      "ratio_db": -6.08,
+      "orbit": "ascending",
+      "n_pixels": 86
+    },
+    {
+      "date": "2026-05-22",
+      "vv_db": -8.73,
+      "vh_db": -14.79,
+      "ratio_db": -6.06,
+      "orbit": "descending",
+      "n_pixels": 87
+    },
+    {
+      "date": "2026-06-03",
+      "vv_db": -9.18,
+      "vh_db": -15.05,
+      "ratio_db": -5.87,
+      "orbit": "ascending",
+      "n_pixels": 88
+    },
+    {
+      "date": "2026-06-15",
+      "vv_db": -8.68,
+      "vh_db": -14.7,
+      "ratio_db": -6.02,
+      "orbit": "descending",
+      "n_pixels": 89
+    },
+    {
+      "date": "2026-06-27",
+      "vv_db": -8.81,
+      "vh_db": -14.41,
+      "ratio_db": -5.6,
+      "orbit": "ascending",
+      "n_pixels": 90
+    },
+    {
+      "date": "2026-07-09",
+      "vv_db": -8.01,
+      "vh_db": -13.77,
+      "ratio_db": -5.76,
+      "orbit": "descending",
+      "n_pixels": 91
+    },
+    {
+      "date": "2026-07-21",
+      "vv_db": -8.76,
+      "vh_db": -14.39,
+      "ratio_db": -5.63,
+      "orbit": "ascending",
+      "n_pixels": 92
+    },
+    {
+      "date": "2026-08-02",
+      "vv_db": -8.07,
+      "vh_db": -13.88,
+      "ratio_db": -5.81,
+      "orbit": "descending",
+      "n_pixels": 93
+    },
+    {
+      "date": "2026-08-14",
+      "vv_db": -8.27,
+      "vh_db": -13.76,
+      "ratio_db": -5.49,
+      "orbit": "ascending",
+      "n_pixels": 94
+    },
+    {
+      "date": "2026-08-26",
+      "vv_db": -7.89,
+      "vh_db": -13.64,
+      "ratio_db": -5.75,
+      "orbit": "descending",
+      "n_pixels": 95
+    },
+    {
+      "date": "2026-09-07",
+      "vv_db": -8.64,
+      "vh_db": -14.34,
+      "ratio_db": -5.7,
+      "orbit": "ascending",
+      "n_pixels": 96
+    },
+    {
+      "date": "2026-09-19",
+      "vv_db": -8.03,
+      "vh_db": -13.91,
+      "ratio_db": -5.88,
+      "orbit": "descending",
+      "n_pixels": 97
+    },
+    {
+      "date": "2026-10-01",
+      "vv_db": -8.44,
+      "vh_db": -14.1,
+      "ratio_db": -5.66,
+      "orbit": "ascending",
+      "n_pixels": 98
+    },
+    {
+      "date": "2026-10-13",
+      "vv_db": -8.27,
+      "vh_db": -14.32,
+      "ratio_db": -6.05,
+      "orbit": "descending",
+      "n_pixels": 99
+    },
+    {
+      "date": "2026-10-25",
+      "vv_db": -9.04,
+      "vh_db": -15.08,
+      "ratio_db": -6.04,
+      "orbit": "ascending",
+      "n_pixels": 100
+    },
+    {
+      "date": "2026-11-06",
+      "vv_db": -8.48,
+      "vh_db": -14.64,
+      "ratio_db": -6.16,
+      "orbit": "descending",
+      "n_pixels": 101
+    },
+    {
+      "date": "2026-11-18",
+      "vv_db": -8.89,
+      "vh_db": -14.81,
+      "ratio_db": -5.92,
+      "orbit": "ascending",
+      "n_pixels": 102
+    },
+    {
+      "date": "2026-11-30",
+      "vv_db": -8.68,
+      "vh_db": -14.93,
+      "ratio_db": -6.25,
+      "orbit": "descending",
+      "n_pixels": 103
+    }
+  ]
+}

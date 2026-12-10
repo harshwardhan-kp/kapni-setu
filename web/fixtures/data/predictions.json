@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-12-10T12:00:00Z",
+  "model": "seasonal-sar-curve-v0 (fixture)",
+  "as_of": "2026-12-10",
+  "synthetic": true,
+  "fields": [
+    {
+      "id": "F001",
+      "rank": 1,
+      "ripe_week_start": "2026-12-07",
+      "p10": "2026-12-02",
+      "p50": "2026-12-08",
+      "p90": "2026-12-14",
+      "confidence": 0.84,
+      "baseline_ripe_date": "2027-01-10",
+      "status": "ripe",
+      "reason": "VH/VV ratio has plateaued for 3 passes and synthetic Brix reached 18.4°."
+    },
+    {
+      "id": "F002",
+      "rank": 2,
+      "ripe_week_start": "2026-12-14",
+      "p10": "2026-12-08",
+      "p50": "2026-12-14",
+      "p90": "2026-12-21",
+      "confidence": 0.79,
+      "baseline_ripe_date": "2027-01-20",
+      "status": "ripe",
+      "reason": "Early canopy closure and steady VH drop match ripe Adsali profile; Brix is 18.1°."
+    },
+    {
+      "id": "F003",
+      "rank": 3,
+      "ripe_week_start": "2026-12-14",
+      "p10": "2026-12-09",
+      "p50": "2026-12-16",
+      "p90": "2026-12-25",
+      "confidence": 0.74,
+      "baseline_ripe_date": "2027-01-28",
+      "status": "test_now",
+      "reason": "VH/VV backscatter flattened faster than planting schedule; refractometer check needed."
+    },
+    {
+      "id": "F004",
+      "rank": 4,
+      "ripe_week_start": "2026-12-21",
+      "p10": "2026-12-14",
+      "p50": "2026-12-22",
+      "p90": "2027-01-02",
+      "confidence": 0.71,
+      "baseline_ripe_date": "2027-01-05",
+      "status": "test_now",
+      "reason": "Post-monsoon drying pushed backscatter slope into the test window ahead of schedule."
+    },
+    {
+      "id": "F005",
+      "rank": 5,
+      "ripe_week_start": "2026-12-21",
+      "p10": "2026-12-15",
+      "p50": "2026-12-24",
+      "p90": "2027-01-04",
+      "confidence": 0.68,
+      "baseline_ripe_date": "2027-01-12",
+      "status": "test_now",
+      "reason": "Adjacent to Malegaon canal; radar ratio tracks close to F004, ready for first Brix test."
+    },
+    {
+      "id": "F006",
+      "rank": 6,
+      "ripe_week_start": "2027-01-04",
+      "p10": "2026-12-28",
+      "p50": "2027-01-06",
+      "p90": "2027-01-18",
+      "confidence": 0.65,
+      "baseline_ripe_date": "2027-01-24",
+      "status": "soon",
+      "reason": "VH backscatter still tapering slowly; projected to reach 18° Brix in early January."
+    },
+    {
+      "id": "F007",
+      "rank": 7,
+      "ripe_week_start": "2027-01-18",
+      "p10": "2027-01-10",
+      "p50": "2027-01-21",
+      "p90": "2027-02-02",
+      "confidence": 0.61,
+      "baseline_ripe_date": "2027-01-15",
+      "status": "soon",
+      "reason": "Suru crop tracking slightly behind planting-date schedule after October rain."
+    },
+    {
+      "id": "F008",
+      "rank": 8,
+      "ripe_week_start": "2027-02-15",
+      "p10": "2027-02-05",
+      "p50": "2027-02-18",
+      "p90": "2027-03-04",
+      "confidence": 0.56,
+      "baseline_ripe_date": "2027-02-10",
+      "status": "growing",
+      "reason": "Still in active vegetative/elongation phase; VH remains elevated."
+    }
+  ]
+}
