@@ -26,6 +26,7 @@ const ESRI_STYLE: maplibregl.StyleSpecification = {
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       ],
       tileSize: 256,
+      maxzoom: 17,
       attribution: "Imagery © Esri",
     },
   },
@@ -35,7 +36,7 @@ const ESRI_STYLE: maplibregl.StyleSpecification = {
       type: "raster",
       source: "esri-world-imagery",
       minzoom: 0,
-      maxzoom: 19,
+      maxzoom: 22,
     },
   ],
 };
@@ -116,7 +117,7 @@ export function BoundaryCaptureMap({
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
-    map.on("load", () => {
+    map.on("style.load", () => {
       loadedRef.current = true;
       map.addSource("capture", {
         type: "geojson",

@@ -30,7 +30,7 @@ export function PredictionIntervalBar({
   const widthPct = Math.max(4, rightPct - leftPct);
 
   return (
-    <div className="min-w-[140px]">
+    <div className="min-w-[110px]">
       <div
         className="relative h-3 w-full rounded bg-[var(--surface-subtle)] border border-[var(--border)]"
         title={`p10: ${p10} | p50: ${p50} | p90: ${p90} | Baseline: ${baselineDate}`}

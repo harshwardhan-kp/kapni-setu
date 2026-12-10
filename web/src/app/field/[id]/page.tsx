@@ -418,7 +418,14 @@ export default function FieldDetailPage() {
           {isBrixSynthetic && <SyntheticBadge label="Synthetic Brix labels" />}
         </div>
 
-        <BrixChart readings={combinedReadings} cuttingLevel={cuttingLevel} />
+        <BrixChart
+          readings={combinedReadings}
+          cuttingLevel={cuttingLevel}
+          p10={prediction.p10}
+          p50={prediction.p50}
+          p90={prediction.p90}
+          baselineDate={prediction.baseline_ripe_date}
+        />
 
         {combinedReadings.length > 0 && (
           <div className="mt-3 overflow-x-auto border-t border-[var(--border)] pt-3">

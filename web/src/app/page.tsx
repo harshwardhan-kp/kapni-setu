@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { FieldMap } from "@/components/FieldMap";
 import { PredictionIntervalBar } from "@/components/PredictionIntervalBar";
@@ -22,6 +22,15 @@ export default function HarvestBoardPage() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const rowRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  const selectFieldAndScroll = (id: string) => {
+    setSelectedId(id);
+    const el = rowRefs.current[id] ?? rowRefs.current[`mob-${id}`];
+    if (el) {
+      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -283,9 +292,7 @@ export default function HarvestBoardPage() {
           <FieldMap
             fields={filteredFields}
             selectedId={selectedField?.id ?? null}
-            onSelectField={(id) => {
-              setSelectedId(id);
-            }}
+            onSelectField={selectFieldAndScroll}
           />
 
           {selectedField && (
@@ -342,15 +349,15 @@ export default function HarvestBoardPage() {
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
                       <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-muted)]">
-                        <th className="px-3 py-2 font-medium">Rank</th>
-                        <th className="px-3 py-2 font-medium">Field</th>
-                        <th className="px-3 py-2 font-medium">Village</th>
-                        <th className="px-3 py-2 font-medium">Season</th>
-                        <th className="px-3 py-2 font-medium">Age</th>
-                        <th className="px-3 py-2 font-medium">Predicted ripe (p10–p90)</th>
-                        <th className="px-3 py-2 font-medium">Baseline</th>
-                        <th className="px-3 py-2 font-medium">Delta</th>
-                        <th className="px-3 py-2 font-medium">Status</th>
+                        <th className="px-2 py-2 font-medium">Rank</th>
+                        <th className="px-2 py-2 font-medium">Field</th>
+                        <th className="px-2 py-2 font-medium">Village</th>
+                        <th className="px-2 py-2 font-medium">Season</th>
+                        <th className="px-2 py-2 font-medium">Age</th>
+                        <th className="px-2 py-2 font-medium">Predicted ripe (p10–p90)</th>
+                        <th className="px-2 py-2 font-medium">Baseline</th>
+                        <th className="px-2 py-2 font-medium">Delta</th>
+                        <th className="px-2 py-2 font-medium">Status</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--border)]">
@@ -359,19 +366,22 @@ export default function HarvestBoardPage() {
                         return (
                           <tr
                             key={f.id}
+                            ref={(el) => {
+                              rowRefs.current[f.id] = el;
+                            }}
                             onClick={() => setSelectedId(f.id)}
                             onDoubleClick={() => router.push(`/field/${f.id}`)}
                             className={`cursor-pointer transition-colors ${
                               isSelected
-                                ? "bg-[var(--surface-subtle)]"
+                                ? "bg-[var(--surface-subtle)] ring-1 ring-inset ring-[var(--accent)]"
                                 : "hover:bg-[var(--surface-subtle)]/60"
                             }`}
                           >
-                            <td className="px-3 py-2.5 font-mono font-semibold text-[var(--text)]">
+                            <td className="px-2 py-2.5 font-mono font-semibold text-[var(--text)]">
                               #{f.prediction.rank}
                             </td>
-                            <td className="px-3 py-2.5">
-                              <div className="flex items-center gap-1.5">
+                            <td className="px-2 py-2.5">
+                              <div className="flex items-center gap-1">
                                 <Link
                                   href={`/field/${f.id}`}
                                   className="font-mono font-semibold text-[var(--accent)] hover:underline"
@@ -385,17 +395,19 @@ export default function HarvestBoardPage() {
                                 {f.properties.area_ha} ha · {f.properties.variety}
                               </div>
                             </td>
-                            <td className="px-3 py-2.5">
+                            <td className="px-2 py-2.5">
                               <div className="text-[var(--text)]">{f.properties.village}</div>
                               <div className="text-[11px] text-[var(--text-muted)]">
                                 {f.properties.taluka}
                               </div>
                             </td>
-                            <td className="px-3 py-2.5 text-[var(--text)]">{f.properties.season}</td>
-                            <td className="px-3 py-2.5 font-mono text-[var(--text)]">
+                            <td className="px-2 py-2.5 text-[var(--text)] whitespace-nowrap">
+                              {f.properties.season}
+                            </td>
+                            <td className="px-2 py-2.5 font-mono text-[var(--text)] whitespace-nowrap">
                               {f.ageMonths} mo
                             </td>
-                            <td className="px-3 py-2.5">
+                            <td className="px-2 py-2.5">
                               <div className="mb-1 font-medium text-[var(--text)]">
                                 Wk {formatShortDate(f.prediction.ripe_week_start)}
                               </div>
@@ -408,10 +420,10 @@ export default function HarvestBoardPage() {
                                 windowEnd={windowEnd}
                               />
                             </td>
-                            <td className="px-3 py-2.5 font-mono text-[var(--text-muted)] whitespace-nowrap">
+                            <td className="px-2 py-2.5 font-mono text-[var(--text-muted)] whitespace-nowrap">
                               {formatShortDate(f.prediction.baseline_ripe_date)}
                             </td>
-                            <td className="px-3 py-2.5 font-mono whitespace-nowrap">
+                            <td className="px-2 py-2.5 font-mono whitespace-nowrap">
                               <span
                                 className={
                                   f.deltaDaysVsBaseline < 0
@@ -424,7 +436,7 @@ export default function HarvestBoardPage() {
                                 {formatDeltaDays(f.deltaDaysVsBaseline)}
                               </span>
                             </td>
-                            <td className="px-3 py-2.5">
+                            <td className="px-2 py-2.5">
                               <StatusBadge status={f.prediction.status} />
                             </td>
                           </tr>
@@ -439,9 +451,14 @@ export default function HarvestBoardPage() {
                   {filteredFields.map((f) => (
                     <div
                       key={f.id}
+                      ref={(el) => {
+                        rowRefs.current[`mob-${f.id}`] = el;
+                      }}
                       onClick={() => setSelectedId(f.id)}
                       className={`p-3 space-y-2 ${
-                        selectedField?.id === f.id ? "bg-[var(--surface-subtle)]" : ""
+                        selectedField?.id === f.id
+                          ? "bg-[var(--surface-subtle)] ring-1 ring-inset ring-[var(--accent)]"
+                          : ""
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">

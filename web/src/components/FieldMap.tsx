@@ -2,7 +2,7 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import * as maplibregl from "maplibre-gl";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { MergedField } from "@/lib/types";
 import { STATUS_META } from "./StatusBadge";
 
@@ -23,6 +23,7 @@ const ESRI_STYLE: maplibregl.StyleSpecification = {
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       ],
       tileSize: 256,
+      maxzoom: 17,
       attribution: "Imagery © Esri",
     },
   },
@@ -32,17 +33,39 @@ const ESRI_STYLE: maplibregl.StyleSpecification = {
       type: "raster",
       source: "esri-world-imagery",
       minzoom: 0,
-      maxzoom: 19,
+      maxzoom: 22,
     },
   ],
 };
 
-function toMapGeoJSON(fields: MergedField[], selectedId?: string | null) {
+function toPolygonGeoJSON(fields: MergedField[], selectedId?: string | null) {
   return {
     type: "FeatureCollection" as const,
     features: fields.map((f) => ({
       type: "Feature" as const,
       geometry: f.feature.geometry,
+      properties: {
+        id: f.id,
+        name: f.properties.name,
+        village: f.properties.village,
+        status: f.prediction.status,
+        rank: f.prediction.rank,
+        p50: f.prediction.p50,
+        selected: selectedId === f.id ? 1 : 0,
+      },
+    })),
+  };
+}
+
+function toCentroidGeoJSON(fields: MergedField[], selectedId?: string | null) {
+  return {
+    type: "FeatureCollection" as const,
+    features: fields.map((f) => ({
+      type: "Feature" as const,
+      geometry: {
+        type: "Point" as const,
+        coordinates: f.centroid,
+      },
       properties: {
         id: f.id,
         name: f.properties.name,
@@ -89,10 +112,13 @@ export function FieldMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
-  const loadedRef = useRef(false);
+  const styleLoadedRef = useRef(false);
   const onSelectRef = useRef(onSelectField);
   const fieldsRef = useRef(fields);
   const selectedRef = useRef(selectedId);
+  const lastFittedKeyRef = useRef<string>("");
+
+  const fieldsKey = useMemo(() => fields.map((f) => f.id).join(","), [fields]);
 
   useEffect(() => {
     onSelectRef.current = onSelectField;
@@ -104,96 +130,167 @@ export function FieldMap({
   }, [fields, selectedId]);
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    const container = containerRef.current;
+    if (!container || mapRef.current) return;
     maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
 
+    const initialBounds = computeBounds(fieldsRef.current);
+    const singleField = fieldsRef.current.length === 1;
+    const fitOpts: maplibregl.FitBoundsOptions = {
+      padding: singleField ? 48 : 40,
+      maxZoom: singleField ? 17 : 14,
+      duration: 0,
+    };
+
     const map = new maplibregl.Map({
-      container: containerRef.current,
+      container,
       style: ESRI_STYLE,
-      center: [74.52, 18.16],
-      zoom: 11,
+      ...(initialBounds
+        ? { bounds: initialBounds, fitBoundsOptions: fitOpts }
+        : { center: [74.52, 18.16], zoom: 11 }),
       interactive,
       attributionControl: false,
     });
+
+    lastFittedKeyRef.current = fieldsRef.current.map((f) => f.id).join(",");
 
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
     if (interactive) {
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     }
 
-    map.on("load", () => {
-      loadedRef.current = true;
-      map.addSource("fields", {
-        type: "geojson",
-        data: toMapGeoJSON(fieldsRef.current, selectedRef.current),
-      });
+    const setupLayers = () => {
+      if (styleLoadedRef.current) return;
+      styleLoadedRef.current = true;
 
-      map.addLayer({
-        id: "fields-fill",
-        type: "fill",
-        source: "fields",
-        paint: {
-          "fill-color": [
-            "match",
-            ["get", "status"],
-            "ripe",
-            STATUS_META.ripe.mapFill,
-            "test_now",
-            STATUS_META.test_now.mapFill,
-            "soon",
-            STATUS_META.soon.mapFill,
-            "growing",
-            STATUS_META.growing.mapFill,
-            STATUS_META.growing.mapFill,
-          ],
-          "fill-opacity": ["case", ["==", ["get", "selected"], 1], 0.65, 0.45],
-        },
-      });
+      if (!map.getSource("fields")) {
+        map.addSource("fields", {
+          type: "geojson",
+          data: toPolygonGeoJSON(fieldsRef.current, selectedRef.current),
+        });
+      }
 
-      map.addLayer({
-        id: "fields-outline",
-        type: "line",
-        source: "fields",
-        paint: {
-          "line-color": [
-            "case",
-            ["==", ["get", "selected"], 1],
-            "#ffffff",
-            [
+      if (!map.getSource("field-centroids")) {
+        map.addSource("field-centroids", {
+          type: "geojson",
+          data: toCentroidGeoJSON(fieldsRef.current, selectedRef.current),
+        });
+      }
+
+      if (!map.getLayer("fields-fill")) {
+        map.addLayer({
+          id: "fields-fill",
+          type: "fill",
+          source: "fields",
+          paint: {
+            "fill-color": [
               "match",
               ["get", "status"],
               "ripe",
-              "#bbf7d0",
+              STATUS_META.ripe.mapFill,
               "test_now",
-              "#fde68a",
+              STATUS_META.test_now.mapFill,
               "soon",
-              "#bae6fd",
-              "#e2e8f0",
+              STATUS_META.soon.mapFill,
+              "growing",
+              STATUS_META.growing.mapFill,
+              STATUS_META.growing.mapFill,
             ],
-          ],
-          "line-width": ["case", ["==", ["get", "selected"], 1], 3, 1.75],
-        },
-      });
+            "fill-opacity": ["case", ["==", ["get", "selected"], 1], 0.6, 0.42],
+          },
+        });
+      }
+
+      if (!map.getLayer("fields-outline")) {
+        map.addLayer({
+          id: "fields-outline",
+          type: "line",
+          source: "fields",
+          paint: {
+            "line-color": [
+              "case",
+              ["==", ["get", "selected"], 1],
+              "#ffffff",
+              [
+                "match",
+                ["get", "status"],
+                "ripe",
+                "#bbf7d0",
+                "test_now",
+                "#fde68a",
+                "soon",
+                "#bae6fd",
+                "#e2e8f0",
+              ],
+            ],
+            "line-width": ["case", ["==", ["get", "selected"], 1], 3.5, 2],
+          },
+        });
+      }
+
+      // Below zoom ~13, show a status-coloured circle marker per field so they stay clearly visible.
+      if (!map.getLayer("fields-circle")) {
+        map.addLayer({
+          id: "fields-circle",
+          type: "circle",
+          source: "field-centroids",
+          maxzoom: 13.5,
+          paint: {
+            "circle-color": [
+              "match",
+              ["get", "status"],
+              "ripe",
+              STATUS_META.ripe.mapFill,
+              "test_now",
+              STATUS_META.test_now.mapFill,
+              "soon",
+              STATUS_META.soon.mapFill,
+              "growing",
+              STATUS_META.growing.mapFill,
+              STATUS_META.growing.mapFill,
+            ],
+            "circle-radius": ["case", ["==", ["get", "selected"], 1], 9.5, 7],
+            "circle-stroke-color": [
+              "case",
+              ["==", ["get", "selected"], 1],
+              "#ffffff",
+              "#111827",
+            ],
+            "circle-stroke-width": ["case", ["==", ["get", "selected"], 1], 2.5, 1.5],
+            "circle-opacity": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              12.5,
+              0.95,
+              13.5,
+              0,
+            ],
+            "circle-stroke-opacity": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              12.5,
+              1,
+              13.5,
+              0,
+            ],
+          },
+        });
+      }
 
       const bounds = computeBounds(fieldsRef.current);
       if (bounds) {
+        const isSingle = fieldsRef.current.length === 1;
         map.fitBounds(bounds, {
-          padding: fieldsRef.current.length === 1 ? 64 : 44,
-          maxZoom: fieldsRef.current.length === 1 ? 16 : 14,
+          padding: isSingle ? 48 : 40,
+          maxZoom: isSingle ? 17 : 14,
           duration: 0,
         });
       }
 
       if (interactive) {
-        map.on("mouseenter", "fields-fill", () => {
-          map.getCanvas().style.cursor = "pointer";
-        });
-        map.on("mouseleave", "fields-fill", () => {
-          map.getCanvas().style.cursor = "";
-          popupRef.current?.remove();
-          popupRef.current = null;
-        });
-        map.on("mousemove", "fields-fill", (e: maplibregl.MapLayerMouseEvent) => {
+        const showPopup = (e: maplibregl.MapLayerMouseEvent) => {
           const feat = e.features?.[0];
           if (!feat?.properties) return;
           const props = feat.properties as {
@@ -219,42 +316,77 @@ export function FieldMap({
               </div>`
             )
             .addTo(map);
-        });
-        map.on("click", "fields-fill", (e: maplibregl.MapLayerMouseEvent) => {
+        };
+
+        const handleSelect = (e: maplibregl.MapLayerMouseEvent) => {
           const id = e.features?.[0]?.properties?.id as string | undefined;
           if (id && onSelectRef.current) {
             onSelectRef.current(id);
           }
-        });
+        };
+
+        for (const layerId of ["fields-fill", "fields-circle"]) {
+          map.on("mouseenter", layerId, () => {
+            map.getCanvas().style.cursor = "pointer";
+          });
+          map.on("mouseleave", layerId, () => {
+            map.getCanvas().style.cursor = "";
+            popupRef.current?.remove();
+            popupRef.current = null;
+          });
+          map.on("mousemove", layerId, showPopup);
+          map.on("click", layerId, handleSelect);
+        }
       }
+    };
+
+    map.on("style.load", setupLayers);
+    if (map.isStyleLoaded()) {
+      setupLayers();
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      map.resize();
     });
+    resizeObserver.observe(container);
 
     mapRef.current = map;
 
     return () => {
+      resizeObserver.disconnect();
       popupRef.current?.remove();
       map.remove();
       mapRef.current = null;
-      loadedRef.current = false;
+      styleLoadedRef.current = false;
     };
   }, [interactive]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !loadedRef.current) return;
-    const src = map.getSource("fields") as maplibregl.GeoJSONSource | undefined;
-    if (src) {
-      src.setData(toMapGeoJSON(fields, selectedId));
+    if (!map || !styleLoadedRef.current) return;
+
+    const polySrc = map.getSource("fields") as maplibregl.GeoJSONSource | undefined;
+    if (polySrc) {
+      polySrc.setData(toPolygonGeoJSON(fields, selectedId));
     }
-    const bounds = computeBounds(fields);
-    if (bounds) {
-      map.fitBounds(bounds, {
-        padding: fields.length === 1 ? 64 : 44,
-        maxZoom: fields.length === 1 ? 16 : 14,
-        duration: 350,
-      });
+    const pointSrc = map.getSource("field-centroids") as maplibregl.GeoJSONSource | undefined;
+    if (pointSrc) {
+      pointSrc.setData(toCentroidGeoJSON(fields, selectedId));
     }
-  }, [fields, selectedId]);
+
+    if (fieldsKey !== lastFittedKeyRef.current) {
+      lastFittedKeyRef.current = fieldsKey;
+      const bounds = computeBounds(fields);
+      if (bounds) {
+        const isSingle = fields.length === 1;
+        map.fitBounds(bounds, {
+          padding: isSingle ? 48 : 40,
+          maxZoom: isSingle ? 17 : 14,
+          duration: 300,
+        });
+      }
+    }
+  }, [fields, fieldsKey, selectedId]);
 
   return (
     <div className="relative overflow-hidden rounded border border-[var(--border)] bg-[var(--surface-subtle)]">
