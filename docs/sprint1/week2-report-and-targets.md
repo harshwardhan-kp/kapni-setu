@@ -39,8 +39,6 @@ video and the review.
 > with radar and Brix charts, today's "test next" list, phone GPS field registration, and Marathi /
 > English SMS previews. Code: github.com/harshwardhan-kp/kapni-setu
 > - Recorded the Sprint 01 progress video.
-> - Mentor: [mentor discussion this week, e.g. reviewed the plan / suggested factories to contact /
-> advised on …].
 
 **What we plan to do** (≤2000 chars):
 > - Contact 2–3 cooperative sugar factories near Baramati (with our mentor's help) for past
