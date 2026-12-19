@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { FieldMap } from "@/components/FieldMap";
 import { PredictionIntervalBar } from "@/components/PredictionIntervalBar";
 import { STATUS_META, StatusBadge, SyntheticBadge } from "@/components/StatusBadge";
+import { ErrorNotice, Loading, Page, PageHeader, iconProps } from "@/components/folio";
 import { loadBoardData } from "@/lib/data";
 import { formatDeltaDays, formatFullDate, formatShortDate } from "@/lib/dates";
 import type { BoardDataset, FieldStatus, MergedField } from "@/lib/types";
@@ -123,153 +124,115 @@ export default function HarvestBoardPage() {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <div className="rounded border border-red-300 bg-red-50 p-4 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200">
-          Failed to load harvest board data: {error}
-        </div>
-      </div>
+      <Page>
+        <ErrorNotice title="The harvest board did not load">
+          {error}. Check that the pipeline exported web/public/data, then reload.
+        </ErrorNotice>
+      </Page>
     );
   }
 
   if (!data) {
-    return (
-      <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6">
-        <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--text-muted)]">
-          Loading harvest ranking...
-        </div>
-      </div>
-    );
+    return <Loading>Loading harvest ranking</Loading>;
   }
 
-  return (
-    <div className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:px-6 sm:py-5">
-      {/* Top status & provenance strip */}
-      <section
-        aria-label="Board summary"
-        className="rounded border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4"
-      >
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-base font-semibold text-[var(--text)] sm:text-lg">
-              Harvest board
-            </h1>
-            {anySynthetic && <SyntheticBadge label="Synthetic demo data" />}
-            <span className="text-xs text-[var(--text-muted)] font-mono">
-              As of {formatFullDate(data.predictions.as_of)}
-            </span>
-          </div>
+  const filtersActive =
+    talukaFilter !== "all" || seasonFilter !== "all" || statusFilter !== "all" || search.trim() !== "";
 
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-            {ALL_STATUSES.map((status) => {
-              const active = statusFilter === status;
-              return (
-                <button
-                  key={status}
-                  type="button"
-                  onClick={() => setStatusFilter(active ? "all" : status)}
-                  className={`flex items-center justify-between gap-2 rounded border px-2.5 py-1.5 text-left text-xs transition-colors ${
-                    active
-                      ? "border-[var(--accent)] bg-[var(--surface-subtle)] font-semibold"
-                      : "border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--surface-subtle)]"
+  return (
+    <Page className="flex flex-col gap-32">
+      <PageHeader
+        meta={`As of ${formatFullDate(data.predictions.as_of)} · ${data.fields.length} fields`}
+        title="Harvest board"
+        badges={anySynthetic && <SyntheticBadge label="Synthetic demo data" />}
+        dek="Fields ranked by how close they are to harvest. Each row shows the predicted ripe week with its p10–p90 interval, against the planting-date schedule."
+      />
+
+      {/* Status counts double as filters */}
+      <section aria-label="Fields by status" className="flex flex-col gap-12">
+        <div className="grid grid-cols-2 overflow-hidden rounded-md bg-well md:grid-cols-4">
+          {ALL_STATUSES.map((status, i) => {
+            const active = statusFilter === status;
+            return (
+              <button
+                key={status}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setStatusFilter(active ? "all" : status)}
+                className={`flex flex-col gap-8 px-24 py-20 text-left transition-colors duration-[120ms] ${
+                  active
+                    ? "rounded-md bg-paper-raised shadow-[var(--shadow-ring)]"
+                    : `hover:bg-well-hover ${i > 0 ? "md:shadow-[inset_1px_0_0_var(--rule)]" : ""}`
+                }`}
+              >
+                <span className="inline-flex items-center gap-8 text-[13px] leading-[20px] text-ink-soft">
+                  <span className={`h-[6px] w-[6px] rounded-full ${STATUS_META[status].dotClass}`} aria-hidden="true" />
+                  {STATUS_META[status].label}
+                </span>
+                <span
+                  className={`font-serif text-[36px] leading-[40px] tracking-[-0.005em] tabular-nums ${
+                    status === "ripe" ? "text-spot" : "text-ink"
                   }`}
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[var(--text)]">
-                    <span
-                      className={`h-2 w-2 rounded-full ${STATUS_META[status].dotClass}`}
-                      aria-hidden="true"
-                    />
-                    {STATUS_META[status].label}
-                  </span>
-                  <span className="font-mono font-semibold text-[var(--text)]">
-                    {statusCounts[status]}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  {statusCounts[status]}
+                </span>
+                <span className="meta text-ink-faint">{active ? "Filtering · press to clear" : "fields"}</span>
+              </button>
+            );
+          })}
         </div>
-
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[var(--border)] pt-2 text-xs text-[var(--text-muted)]">
+        <p className="meta m-0 flex flex-wrap gap-x-16 gap-y-4 text-ink-faint">
+          <span>Radar: {data.timeseriesSource}</span>
+          <span>Model: {data.predictions.model}</span>
           <span>
-            Radar source: <strong className="font-medium text-[var(--text)]">{data.timeseriesSource}</strong>
+            Dataset:{" "}
+            {data.usingFixtures ? "local fixtures (web/fixtures/data)" : `/data/predictions.json`}
           </span>
-          <span>
-            Model: <span className="font-mono">{data.predictions.model}</span>
-          </span>
-          <span>
-            Dataset: {data.usingFixtures ? "Local fixtures (web/fixtures/data)" : `/data/predictions.json (${data.fields.length} fields)`}
-          </span>
-        </div>
+        </p>
       </section>
 
       {/* Filters */}
-      <section
-        aria-label="Field filters"
-        className="flex flex-col gap-2.5 rounded border border-[var(--border)] bg-[var(--surface)] p-3 sm:flex-row sm:flex-wrap sm:items-center"
-      >
-        <div className="relative flex-1 min-w-[200px]">
-          <Search
-            className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-[var(--text-muted)]"
-            aria-hidden="true"
-          />
+      <section aria-label="Field filters" className="flex flex-col gap-12 md:flex-row md:flex-wrap md:items-center">
+        <div className="fo-control fo-control--lead min-w-[240px] flex-1">
+          <Search {...iconProps} />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search field ID, village, farmer, variety..."
-            aria-label="Search fields"
-            className="w-full rounded border border-[var(--border)] bg-[var(--bg)] py-1.5 pl-8 pr-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+            placeholder="Search fields"
+            aria-label="Search by field ID, village, farmer or variety"
+            className="fo-input"
           />
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
-          <select
-            value={talukaFilter}
-            onChange={(e) => setTalukaFilter(e.target.value)}
-            aria-label="Filter by taluka"
-            className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)] sm:text-sm"
-          >
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:flex md:items-center">
+          <FilterSelect label="Filter by taluka" value={talukaFilter} onChange={setTalukaFilter}>
             <option value="all">All talukas</option>
             {talukas.map((t) => (
               <option key={t} value={t}>
                 {t}
               </option>
             ))}
-          </select>
-
-          <select
-            value={seasonFilter}
-            onChange={(e) => setSeasonFilter(e.target.value)}
-            aria-label="Filter by season"
-            className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)] sm:text-sm"
-          >
+          </FilterSelect>
+          <FilterSelect label="Filter by season" value={seasonFilter} onChange={setSeasonFilter}>
             <option value="all">All seasons</option>
             {seasons.map((s) => (
               <option key={s} value={s}>
                 {s}
               </option>
             ))}
-          </select>
-
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            aria-label="Filter by status"
-            className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)] sm:text-sm"
-          >
+          </FilterSelect>
+          <FilterSelect label="Filter by status" value={statusFilter} onChange={setStatusFilter}>
             <option value="all">All statuses</option>
             {ALL_STATUSES.map((s) => (
               <option key={s} value={s}>
                 {STATUS_META[s].label}
               </option>
             ))}
-          </select>
+          </FilterSelect>
         </div>
 
-        {(talukaFilter !== "all" ||
-          seasonFilter !== "all" ||
-          statusFilter !== "all" ||
-          search.trim() !== "") && (
+        {filtersActive && (
           <button
             type="button"
             onClick={() => {
@@ -278,17 +241,16 @@ export default function HarvestBoardPage() {
               setStatusFilter("all");
               setSearch("");
             }}
-            className="rounded border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-subtle)]"
+            className="fo-btn fo-btn--ghost"
           >
-            Reset
+            Clear filters
           </button>
         )}
       </section>
 
-      {/* Main split: Map + Ranked list */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Map pane */}
-        <div className="lg:col-span-5 space-y-2">
+      {/* Main split: map + ranked list */}
+      <div className="grid grid-cols-1 gap-24 lg:grid-cols-12">
+        <div className="flex flex-col gap-16 lg:col-span-5">
           <FieldMap
             fields={filteredFields}
             selectedId={selectedField?.id ?? null}
@@ -296,203 +258,169 @@ export default function HarvestBoardPage() {
           />
 
           {selectedField && (
-            <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-3 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono font-semibold text-[var(--text)]">
-                    #{selectedField.prediction.rank} {selectedField.id}
+            <article className="flex flex-col gap-12 rounded-md bg-well p-20" aria-label="Selected field">
+              <div className="flex flex-wrap items-start justify-between gap-12">
+                <div className="flex flex-col gap-4">
+                  <span className="meta text-ink-faint">Rank {selectedField.prediction.rank}</span>
+                  <span className="flex flex-wrap items-center gap-8">
+                    <span className="text-[16px] font-medium leading-[24px] text-ink">{selectedField.id}</span>
+                    <span className="text-[14px] leading-[20px] text-ink-soft">
+                      {selectedField.properties.village}, {selectedField.properties.taluka}
+                    </span>
+                    {selectedField.synthetic && <SyntheticBadge />}
                   </span>
-                  <span className="text-[var(--text-muted)]">
-                    {selectedField.properties.village}, {selectedField.properties.taluka}
-                  </span>
-                  {selectedField.synthetic && <SyntheticBadge />}
                 </div>
                 <StatusBadge status={selectedField.prediction.status} />
               </div>
-              <p className="mt-1.5 text-[var(--text-muted)]">{selectedField.prediction.reason}</p>
-              <div className="mt-2 flex items-center justify-between border-t border-[var(--border)] pt-2">
-                <span className="font-mono text-[var(--text-muted)]">
-                  p50 {formatShortDate(selectedField.prediction.p50)} · Baseline{" "}
+              <p className="m-0 text-[14px] leading-[20px] text-ink-soft">{selectedField.prediction.reason}</p>
+              <div className="flex flex-wrap items-center justify-between gap-12 pt-12 shadow-[inset_0_1px_0_var(--rule)]">
+                <span className="meta text-ink-faint">
+                  p50 {formatShortDate(selectedField.prediction.p50)} · baseline{" "}
                   {formatShortDate(selectedField.prediction.baseline_ripe_date)}
                 </span>
-                <Link
-                  href={`/field/${selectedField.id}`}
-                  className="font-medium text-[var(--accent)] hover:underline"
-                >
+                <Link href={`/field/${selectedField.id}`} className="fo-link text-[14px] leading-[20px]">
                   Open field detail
                 </Link>
               </div>
-            </div>
+            </article>
           )}
         </div>
 
-        {/* Ranked list pane */}
-        <div className="lg:col-span-7">
-          <div className="rounded border border-[var(--border)] bg-[var(--surface)]">
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-3 py-2.5 sm:px-4">
-              <h2 className="text-sm font-semibold text-[var(--text)]">
-                Ranked fields ({filteredFields.length})
-              </h2>
-              <span className="text-[11px] text-[var(--text-muted)]">
-                Green band: p10–p90 · Tick: baseline
-              </span>
+        <section className="lg:col-span-7" aria-labelledby="ranked-heading">
+          <div className="flex flex-wrap items-baseline justify-between gap-12 pb-12">
+            <h2 id="ranked-heading" className="fo-card-title">
+              Ranked fields <span className="meta text-ink-faint">{filteredFields.length}</span>
+            </h2>
+            <span className="meta text-ink-faint">Band: p10–p90 · spot tick: p50 · grey tick: baseline</span>
+          </div>
+
+          {filteredFields.length === 0 ? (
+            <div className="fo-empty rounded-md bg-well">
+              <p className="fo-empty-title">No fields match</p>
+              <p className="fo-empty-body">Change the search or clear the filters to see every field.</p>
             </div>
-
-            {filteredFields.length === 0 ? (
-              <div className="p-6 text-center text-sm text-[var(--text-muted)]">
-                No fields match the current filters.
-              </div>
-            ) : (
-              <>
-                {/* Desktop / tablet table */}
-                <div className="hidden md:block overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-muted)]">
-                        <th className="px-2 py-2 font-medium">Rank</th>
-                        <th className="px-2 py-2 font-medium">Field</th>
-                        <th className="px-2 py-2 font-medium">Village</th>
-                        <th className="px-2 py-2 font-medium">Season</th>
-                        <th className="px-2 py-2 font-medium">Age</th>
-                        <th className="px-2 py-2 font-medium">Predicted ripe (p10–p90)</th>
-                        <th className="px-2 py-2 font-medium">Baseline</th>
-                        <th className="px-2 py-2 font-medium">Delta</th>
-                        <th className="px-2 py-2 font-medium">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--border)]">
-                      {filteredFields.map((f) => {
-                        const isSelected = selectedField?.id === f.id;
-                        return (
-                          <tr
-                            key={f.id}
-                            ref={(el) => {
-                              rowRefs.current[f.id] = el;
-                            }}
-                            onClick={() => setSelectedId(f.id)}
-                            onDoubleClick={() => router.push(`/field/${f.id}`)}
-                            className={`cursor-pointer transition-colors ${
-                              isSelected
-                                ? "bg-[var(--surface-subtle)] ring-1 ring-inset ring-[var(--accent)]"
-                                : "hover:bg-[var(--surface-subtle)]/60"
-                            }`}
-                          >
-                            <td className="px-2 py-2.5 font-mono font-semibold text-[var(--text)]">
-                              #{f.prediction.rank}
-                            </td>
-                            <td className="px-2 py-2.5">
-                              <div className="flex items-center gap-1">
-                                <Link
-                                  href={`/field/${f.id}`}
-                                  className="font-mono font-semibold text-[var(--accent)] hover:underline"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  {f.id}
-                                </Link>
-                                {f.synthetic && <SyntheticBadge />}
-                              </div>
-                              <div className="text-[11px] text-[var(--text-muted)]">
-                                {f.properties.area_ha} ha · {f.properties.variety}
-                              </div>
-                            </td>
-                            <td className="px-2 py-2.5">
-                              <div className="text-[var(--text)]">{f.properties.village}</div>
-                              <div className="text-[11px] text-[var(--text-muted)]">
-                                {f.properties.taluka}
-                              </div>
-                            </td>
-                            <td className="px-2 py-2.5 text-[var(--text)] whitespace-nowrap">
-                              {f.properties.season}
-                            </td>
-                            <td className="px-2 py-2.5 font-mono text-[var(--text)] whitespace-nowrap">
-                              {f.ageMonths} mo
-                            </td>
-                            <td className="px-2 py-2.5">
-                              <div className="mb-1 font-medium text-[var(--text)]">
-                                Wk {formatShortDate(f.prediction.ripe_week_start)}
-                              </div>
-                              <PredictionIntervalBar
-                                p10={f.prediction.p10}
-                                p50={f.prediction.p50}
-                                p90={f.prediction.p90}
-                                baselineDate={f.prediction.baseline_ripe_date}
-                                windowStart={windowStart}
-                                windowEnd={windowEnd}
-                              />
-                            </td>
-                            <td className="px-2 py-2.5 font-mono text-[var(--text-muted)] whitespace-nowrap">
-                              {formatShortDate(f.prediction.baseline_ripe_date)}
-                            </td>
-                            <td className="px-2 py-2.5 font-mono whitespace-nowrap">
-                              <span
-                                className={
-                                  f.deltaDaysVsBaseline < 0
-                                    ? "text-emerald-700 dark:text-emerald-300 font-medium"
-                                    : f.deltaDaysVsBaseline > 0
-                                    ? "text-amber-700 dark:text-amber-300"
-                                    : "text-[var(--text-muted)]"
-                                }
+          ) : (
+            <>
+              {/* Desktop / tablet table */}
+              <div className="fo-table-wrap hidden md:block">
+                <table className="fo-table">
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Field</th>
+                      <th>Village</th>
+                      <th>Season</th>
+                      <th>Predicted ripe week</th>
+                      <th>Baseline</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredFields.map((f) => {
+                      const isSelected = selectedField?.id === f.id;
+                      return (
+                        <tr
+                          key={f.id}
+                          ref={(el) => {
+                            rowRefs.current[f.id] = el;
+                          }}
+                          aria-selected={isSelected}
+                          onClick={() => setSelectedId(f.id)}
+                          onDoubleClick={() => router.push(`/field/${f.id}`)}
+                          className="cursor-pointer"
+                        >
+                          <td className="fo-num relative tabular-nums">
+                            {isSelected && (
+                              <span className="absolute inset-y-8 left-0 w-2 rounded-full bg-spot" aria-hidden="true" />
+                            )}
+                            <span className={isSelected ? "text-ink" : ""}>{f.prediction.rank}</span>
+                          </td>
+                          <td className="py-12">
+                            <div className="flex items-center gap-8">
+                              <Link
+                                href={`/field/${f.id}`}
+                                className="fo-link font-medium"
+                                onClick={(e) => e.stopPropagation()}
                               >
-                                {formatDeltaDays(f.deltaDaysVsBaseline)}
-                              </span>
-                            </td>
-                            <td className="px-2 py-2.5">
-                              <StatusBadge status={f.prediction.status} />
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
+                                {f.id}
+                              </Link>
+                              {f.synthetic && !anySynthetic && <SyntheticBadge />}
+                            </div>
+                            <div className="meta whitespace-nowrap text-ink-faint">
+                              {f.properties.area_ha} ha · {f.properties.variety}
+                            </div>
+                          </td>
+                          <td className="py-12">
+                            <div className="text-ink">{f.properties.village}</div>
+                            <div className="meta text-ink-faint">{f.properties.taluka}</div>
+                          </td>
+                          <td className="py-12 whitespace-nowrap">
+                            <div className="text-ink-soft">{f.properties.season}</div>
+                            <div className="meta text-ink-faint">{f.ageMonths} mo old</div>
+                          </td>
+                          <td className="py-12">
+                            <div className="mb-4 whitespace-nowrap text-ink">Week of {formatShortDate(f.prediction.ripe_week_start)}</div>
+                            <PredictionIntervalBar
+                              p10={f.prediction.p10}
+                              p50={f.prediction.p50}
+                              p90={f.prediction.p90}
+                              baselineDate={f.prediction.baseline_ripe_date}
+                              windowStart={windowStart}
+                              windowEnd={windowEnd}
+                            />
+                          </td>
+                          <td className="py-12 whitespace-nowrap">
+                            <div className="tabular-nums">{formatShortDate(f.prediction.baseline_ripe_date)}</div>
+                            <div className="meta">
+                              <DeltaText days={f.deltaDaysVsBaseline} />
+                            </div>
+                          </td>
+                          <td>
+                            <StatusBadge status={f.prediction.status} />
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
 
-                {/* Mobile cards (375px-friendly) */}
-                <div className="divide-y divide-[var(--border)] md:hidden">
-                  {filteredFields.map((f) => (
-                    <div
+              {/* Mobile list */}
+              <ul className="m-0 flex list-none flex-col p-0 shadow-[inset_0_1px_0_var(--rule-strong)] md:hidden">
+                {filteredFields.map((f) => {
+                  const isSelected = selectedField?.id === f.id;
+                  return (
+                    <li
                       key={f.id}
                       ref={(el) => {
                         rowRefs.current[`mob-${f.id}`] = el;
                       }}
                       onClick={() => setSelectedId(f.id)}
-                      className={`p-3 space-y-2 ${
-                        selectedField?.id === f.id
-                          ? "bg-[var(--surface-subtle)] ring-1 ring-inset ring-[var(--accent)]"
-                          : ""
+                      className={`flex flex-col gap-12 px-4 py-16 shadow-[inset_0_-1px_0_var(--rule)] ${
+                        isSelected ? "bg-well-hover" : ""
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-mono text-xs font-semibold text-[var(--text-muted)]">
-                              #{f.prediction.rank}
-                            </span>
-                            <Link
-                              href={`/field/${f.id}`}
-                              className="font-mono text-sm font-semibold text-[var(--accent)] hover:underline"
-                            >
+                      <div className="flex items-start justify-between gap-12">
+                        <div className="flex flex-col gap-4">
+                          <div className="flex flex-wrap items-center gap-8">
+                            <span className="meta text-ink-faint">#{f.prediction.rank}</span>
+                            <Link href={`/field/${f.id}`} className="fo-link font-medium">
                               {f.id}
                             </Link>
-                            {f.synthetic && <SyntheticBadge />}
+                            {f.synthetic && !anySynthetic && <SyntheticBadge />}
                           </div>
-                          <div className="text-xs text-[var(--text-muted)]">
-                            {f.properties.village} ({f.properties.taluka}) · {f.properties.season} ·{" "}
-                            {f.ageMonths} mo
+                          <div className="text-[13px] leading-[20px] text-ink-soft">
+                            {f.properties.village}, {f.properties.taluka} · {f.properties.season} · {f.ageMonths} mo
                           </div>
                         </div>
                         <StatusBadge status={f.prediction.status} />
                       </div>
 
-                      <div className="flex items-center justify-between text-xs">
-                        <span>
-                          Ripe wk:{" "}
-                          <strong className="font-medium">
-                            {formatShortDate(f.prediction.ripe_week_start)}
-                          </strong>
-                        </span>
-                        <span className="font-mono text-[var(--text-muted)]">
-                          Base {formatShortDate(f.prediction.baseline_ripe_date)} (
-                          {formatDeltaDays(f.deltaDaysVsBaseline)})
+                      <div className="flex flex-wrap items-baseline justify-between gap-8 text-[13px] leading-[20px]">
+                        <span className="text-ink">Week of {formatShortDate(f.prediction.ripe_week_start)}</span>
+                        <span className="meta text-ink-faint">
+                          Baseline {formatShortDate(f.prediction.baseline_ripe_date)} ·{" "}
+                          <DeltaText days={f.deltaDaysVsBaseline} />
                         </span>
                       </div>
 
@@ -505,22 +433,48 @@ export default function HarvestBoardPage() {
                         windowEnd={windowEnd}
                       />
 
-                      <div className="flex justify-end">
-                        <Link
-                          href={`/field/${f.id}`}
-                          className="text-xs font-medium text-[var(--accent)] hover:underline"
-                        >
-                          View detail &amp; Brix
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
+                      <Link href={`/field/${f.id}`} className="fo-link self-end text-[13px] leading-[20px]">
+                        Open detail and Brix
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+        </section>
       </div>
+    </Page>
+  );
+}
+
+function DeltaText({ days }: { days: number }) {
+  const cls = days < 0 ? "text-positive" : days > 0 ? "text-caution" : "text-ink-faint";
+  return <span className={`font-mono tabular-nums ${cls}`}>{formatDeltaDays(days)}</span>;
+}
+
+function FilterSelect({
+  label,
+  value,
+  onChange,
+  children,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="fo-control">
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-label={label}
+        className="fo-input fo-select appearance-none md:w-[176px]"
+      >
+        {children}
+      </select>
+      <ChevronDown {...iconProps} className="fo-icon fo-select-chevron" />
     </div>
   );
 }

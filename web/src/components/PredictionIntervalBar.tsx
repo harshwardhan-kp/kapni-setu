@@ -30,25 +30,25 @@ export function PredictionIntervalBar({
   const widthPct = Math.max(4, rightPct - leftPct);
 
   return (
-    <div className="min-w-[110px]">
+    <div className="min-w-[120px]">
       <div
-        className="relative h-3 w-full rounded bg-[var(--surface-subtle)] border border-[var(--border)]"
-        title={`p10: ${p10} | p50: ${p50} | p90: ${p90} | Baseline: ${baselineDate}`}
+        className="relative h-12 w-full rounded-xs bg-well-hover"
+        title={`p10 ${p10} · p50 ${p50} · p90 ${p90} · baseline ${baselineDate}`}
       >
         <div
-          className="absolute top-0.5 bottom-0.5 rounded-sm bg-emerald-600/35 dark:bg-emerald-400/35"
+          className="absolute top-2 bottom-2 rounded-[2px] bg-spot opacity-30"
           style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
         />
         <div
-          className="absolute top-0 bottom-0 w-0.5 bg-emerald-800 dark:bg-emerald-300"
+          className="absolute top-0 bottom-0 w-2 -translate-x-1/2 bg-spot"
           style={{ left: `${p50Pct}%` }}
         />
         <div
-          className="absolute -top-0.5 -bottom-0.5 w-0.5 bg-stone-500 dark:bg-stone-300"
+          className="absolute -top-2 -bottom-2 w-2 -translate-x-1/2 bg-rule-control"
           style={{ left: `${basePct}%` }}
         />
       </div>
-      <div className="mt-1 flex justify-between text-[11px] font-mono text-[var(--text-muted)]">
+      <div className="meta mt-4 flex justify-between text-ink-faint tabular-nums">
         <span>{formatShortDate(p10)}</span>
         <span>{formatShortDate(p90)}</span>
       </div>

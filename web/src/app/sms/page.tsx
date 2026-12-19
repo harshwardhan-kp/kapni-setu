@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { Copy, RotateCcw } from "lucide-react";
-import { StatusBadge, SyntheticBadge } from "@/components/StatusBadge";
+import { ChevronDown, Copy, Info, RotateCcw } from "lucide-react";
+import { SmsPreview } from "@/components/SmsPreview";
+import { StatusBadge, STATUS_META, SyntheticBadge } from "@/components/StatusBadge";
+import { ErrorNotice, Loading, Page, PageHeader, Panel, PanelHead, Segmented, iconProps } from "@/components/folio";
 import { loadBoardData } from "@/lib/data";
 import { buildEnglishSms, buildMarathiSms, countSmsSegments } from "@/lib/sms";
 import type { BoardDataset, MergedField } from "@/lib/types";
@@ -76,268 +78,188 @@ function SmsComposerInner() {
   };
 
   if (error) {
-    return <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-red-700">{error}</div>;
-  }
-
-  if (!data) {
     return (
-      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6">
-        <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--text-muted)]">
-          Loading SMS composer...
-        </div>
-      </div>
+      <Page>
+        <ErrorNotice title="The SMS composer did not load">{error}. Reload the page to try again.</ErrorNotice>
+      </Page>
     );
   }
 
-  return (
-    <div className="mx-auto max-w-6xl space-y-4 px-3 py-4 sm:px-6 sm:py-5">
-      <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg font-semibold text-[var(--text)]">Farmer SMS alerts</h1>
-              {(data.usingFixtures || data.fields.some((f) => f.synthetic)) && <SyntheticBadge />}
-            </div>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">
-              Marathi and English harvest alert previews per field and bulk preview for ripe fields.
-            </p>
-          </div>
-          <div className="rounded border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-950 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-200">
-            Sending requires an SMS gateway (next step)
-          </div>
-        </div>
-      </section>
+  if (!data) {
+    return <Loading>Loading SMS composer</Loading>;
+  }
 
-      {/* Per-field composer */}
+  return (
+    <Page className="flex max-w-[1200px] flex-col gap-32">
+      <PageHeader
+        title="Farmer SMS alerts"
+        badges={(data.usingFixtures || data.fields.some((f) => f.synthetic)) && <SyntheticBadge />}
+        dek="Harvest alerts in Marathi and English, written from each field's current prediction. Preview one field or every field ready to cut."
+      />
+
+      <div className="fo-callout fo-callout--caution">
+        <Info {...iconProps} />
+        <div className="fo-callout-text">
+          <p className="fo-callout-title">Sending is not connected yet</p>
+          <p className="fo-callout-body">These are previews. Sending needs an SMS gateway, which is the next step.</p>
+        </div>
+      </div>
+
       {selectedField && (
-        <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="text-sm font-semibold text-[var(--text)]">Per-field composer</h2>
-            <div className="flex flex-wrap items-center gap-2">
-              <select
-                value={selectedField.id}
-                onChange={(e) => {
-                  setSelectedId(e.target.value);
+        <Panel aria-labelledby="composer-heading" className="flex flex-col gap-20">
+          <div className="flex flex-col gap-16 md:flex-row md:items-start md:justify-between">
+            <div className="flex flex-col gap-4">
+              <h2 id="composer-heading" className="fo-card-title">
+                One field
+              </h2>
+              <div className="flex flex-wrap items-center gap-8 text-[13px] leading-[20px] text-ink-soft">
+                <span className="text-ink">{selectedField.properties.farmer}</span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {selectedField.properties.village}, {selectedField.properties.taluka}
+                </span>
+                <StatusBadge status={selectedField.prediction.status} />
+                {selectedField.synthetic && <SyntheticBadge />}
+                <Link href={`/field/${selectedField.id}`} className="fo-link">
+                  View field
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-8">
+              <div className="fo-control">
+                <select
+                  value={selectedField.id}
+                  onChange={(e) => {
+                    setSelectedId(e.target.value);
+                    setCustomDraft(null);
+                  }}
+                  aria-label="Field"
+                  className="fo-input fo-select w-full appearance-none sm:w-[288px]"
+                >
+                  {data.fields.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      #{f.prediction.rank} {f.id} · {f.properties.village} · {STATUS_META[f.prediction.status]?.label}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown {...iconProps} className="fo-icon fo-select-chevron" />
+              </div>
+
+              <Segmented
+                label="Message language"
+                value={language}
+                onChange={(v) => {
+                  setLanguage(v);
                   setCustomDraft(null);
                 }}
-                aria-label="Select field"
-                className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)] sm:text-sm"
-              >
-                {data.fields.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    #{f.prediction.rank} {f.id} — {f.properties.village} ({f.prediction.status})
-                  </option>
-                ))}
-              </select>
-
-              <div className="inline-flex rounded border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLanguage("marathi");
-                    setCustomDraft(null);
-                  }}
-                  className={`rounded px-2.5 py-1 font-medium ${
-                    language === "marathi"
-                      ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                      : "text-[var(--text-muted)]"
-                  }`}
-                >
-                  Marathi
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLanguage("english");
-                    setCustomDraft(null);
-                  }}
-                  className={`rounded px-2.5 py-1 font-medium ${
-                    language === "english"
-                      ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                      : "text-[var(--text-muted)]"
-                  }`}
-                >
-                  English
-                </button>
-              </div>
+                options={[
+                  { value: "marathi", label: "मराठी" },
+                  { value: "english", label: "English" },
+                ]}
+              />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
-            <span className="font-medium text-[var(--text)]">{selectedField.properties.farmer}</span>
-            <span>·</span>
-            <span>
-              {selectedField.properties.village}, {selectedField.properties.taluka}
-            </span>
-            <StatusBadge status={selectedField.prediction.status} />
-            {selectedField.synthetic && <SyntheticBadge />}
-            <Link
-              href={`/field/${selectedField.id}`}
-              className="text-[var(--accent)] hover:underline"
-            >
-              View field
-            </Link>
-          </div>
-
-          <div>
+          <div className="fo-field">
+            <label htmlFor="sms-text" className="fo-label">
+              Message
+              <span className="fo-label-hint">
+                {segInfo.length} chars · {segInfo.segments} {segInfo.segments === 1 ? "segment" : "segments"} ·{" "}
+                {segInfo.encoding}, max {segInfo.maxPerSegment} per segment
+              </span>
+            </label>
             <textarea
+              id="sms-text"
               rows={3}
               value={activeText}
+              lang={language === "marathi" ? "mr" : "en"}
               onChange={(e) => setCustomDraft(e.target.value)}
-              aria-label="SMS message text"
-              className="w-full rounded border border-[var(--border)] bg-[var(--bg)] p-3 text-sm leading-relaxed text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+              className="fo-input text-[16px] leading-[24px]"
             />
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="font-mono text-[var(--text-muted)]">
-                <span>{segInfo.length} chars</span>
-                <span> · </span>
-                <span>
-                  {segInfo.segments} {segInfo.segments === 1 ? "segment" : "segments"}
-                </span>
-                <span> · </span>
-                <span>
-                  {segInfo.encoding} (max {segInfo.maxPerSegment}/seg)
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                {customDraft !== null && (
-                  <button
-                    type="button"
-                    onClick={() => setCustomDraft(null)}
-                    className="inline-flex items-center gap-1 rounded border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--text)] hover:bg-[var(--surface-subtle)]"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    Reset template
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => handleCopy("single", activeText)}
-                  className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text)]"
-                >
-                  <Copy className="h-3 w-3" />
-                  {copiedId === "single" ? "Copied" : "Copy text"}
-                </button>
-                <button
-                  type="button"
-                  disabled
-                  title="Sending requires an SMS gateway (next step)"
-                  className="rounded bg-[var(--accent)] px-3 py-1 text-xs font-medium text-[var(--accent-fg)] opacity-50 cursor-not-allowed"
-                >
-                  Send SMS (gateway pending)
-                </button>
-              </div>
-            </div>
           </div>
-        </section>
+
+          <div className="flex flex-wrap items-center justify-end gap-8">
+            {customDraft !== null && (
+              <button type="button" onClick={() => setCustomDraft(null)} className="fo-btn fo-btn--ghost">
+                <RotateCcw {...iconProps} />
+                Reset to template
+              </button>
+            )}
+            <button type="button" onClick={() => handleCopy("single", activeText)} className="fo-btn">
+              <Copy {...iconProps} />
+              {copiedId === "single" ? "Copied" : "Copy text"}
+            </button>
+            <button
+              type="button"
+              disabled
+              title="Sending needs an SMS gateway, the next step"
+              className="fo-btn fo-btn--primary"
+            >
+              Send SMS
+            </button>
+          </div>
+        </Panel>
       )}
 
-      {/* Bulk preview for ripe fields */}
-      <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-sm font-semibold text-[var(--text)]">
-              Bulk preview — ready for harvest ({bulkFields.length})
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">
-              Bilingual preview generated from current predictions. Sending requires an SMS gateway
-              (next step).
-            </p>
-          </div>
-          <div className="inline-flex rounded border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5 text-xs self-start">
-            <button
-              type="button"
-              onClick={() => setBulkScope("ripe")}
-              className={`rounded px-2.5 py-1 font-medium ${
-                bulkScope === "ripe"
-                  ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                  : "text-[var(--text-muted)]"
-              }`}
-            >
-              Ripe only
-            </button>
-            <button
-              type="button"
-              onClick={() => setBulkScope("ripe_and_test")}
-              className={`rounded px-2.5 py-1 font-medium ${
-                bulkScope === "ripe_and_test"
-                  ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                  : "text-[var(--text-muted)]"
-              }`}
-            >
-              Ripe + Test now
-            </button>
-          </div>
-        </div>
+      <Panel aria-labelledby="bulk-heading" className="flex flex-col gap-20">
+        <PanelHead
+          title={
+            <span id="bulk-heading">
+              Every field ready to cut <span className="meta text-ink-faint">{bulkFields.length}</span>
+            </span>
+          }
+          meta="Bilingual previews from the current predictions"
+          end={
+            <Segmented
+              label="Which fields"
+              value={bulkScope}
+              onChange={setBulkScope}
+              options={[
+                { value: "ripe", label: "Ripe only" },
+                { value: "ripe_and_test", label: "Ripe and test now" },
+              ]}
+            />
+          }
+        />
 
         {bulkFields.length === 0 ? (
-          <p className="text-xs text-[var(--text-muted)]">
-            No fields match the selected harvest alert status.
-          </p>
+          <p className="m-0 text-[14px] leading-[20px] text-ink-soft">No fields have this status today.</p>
         ) : (
-          <div className="space-y-3">
+          <ul className="m-0 flex list-none flex-col p-0">
             {bulkFields.map((f) => {
               const mr = buildMarathiSms(f);
               const en = buildEnglishSms(f);
-              const mrInfo = countSmsSegments(mr);
-              const enInfo = countSmsSegments(en);
               return (
-                <div
-                  key={f.id}
-                  className="rounded border border-[var(--border)] bg-[var(--bg)] p-3 space-y-2"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono font-semibold text-[var(--text)]">
-                        #{f.prediction.rank} {f.id}
-                      </span>
-                      <span className="text-[var(--text)]">
-                        {f.properties.farmer} · {f.properties.village}
-                      </span>
-                      <StatusBadge status={f.prediction.status} />
-                      {f.synthetic && <SyntheticBadge />}
-                    </div>
+                <li key={f.id} className="flex flex-col gap-12 py-16 shadow-[inset_0_1px_0_var(--rule)]">
+                  <div className="flex flex-wrap items-center gap-8 text-[14px] leading-[20px]">
+                    <span className="meta text-ink-faint">#{f.prediction.rank}</span>
+                    <Link href={`/field/${f.id}`} className="fo-link font-medium">
+                      {f.id}
+                    </Link>
+                    <span className="text-ink-soft">
+                      {f.properties.farmer} · {f.properties.village}
+                    </span>
+                    <StatusBadge status={f.prediction.status} />
+                    {f.synthetic && <SyntheticBadge />}
                   </div>
-                  <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 text-xs">
-                    <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-2.5">
-                      <div className="flex justify-between text-[11px] text-[var(--text-muted)]">
-                        <span className="font-medium text-[var(--text)]">Marathi</span>
-                        <span className="font-mono">
-                          {mrInfo.length} chars · {mrInfo.segments} seg
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text)]">{mr}</p>
-                    </div>
-                    <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-2.5">
-                      <div className="flex justify-between text-[11px] text-[var(--text-muted)]">
-                        <span className="font-medium text-[var(--text)]">English</span>
-                        <span className="font-mono">
-                          {enInfo.length} chars · {enInfo.segments} seg
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text)]">{en}</p>
-                    </div>
+                  <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+                    <SmsPreview lang="मराठी · Marathi" meta={countSmsSegments(mr)} text={mr} marathi />
+                    <SmsPreview lang="English" meta={countSmsSegments(en)} text={en} />
                   </div>
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
-      </section>
-    </div>
+      </Panel>
+    </Page>
   );
 }
 
 export default function SmsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6 text-sm text-[var(--text-muted)]">
-          Loading SMS composer...
-        </div>
-      }
-    >
+    <Suspense fallback={<Loading>Loading SMS composer</Loading>}>
       <SmsComposerInner />
     </Suspense>
   );

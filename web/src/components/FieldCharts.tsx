@@ -26,10 +26,31 @@ function useIsClient() {
   );
 }
 
+const TICK = { fontSize: 12, fill: "var(--ink-faint)", fontFamily: "var(--font-mono)" };
+const TOOLTIP_STYLE = {
+  backgroundColor: "var(--paper-raised)",
+  border: "none",
+  borderRadius: "10px",
+  boxShadow: "var(--shadow-overlay)",
+  color: "var(--ink)",
+  fontFamily: "var(--font-sans)",
+  fontSize: "13px",
+  lineHeight: "20px",
+  padding: "8px 12px",
+};
+const TOOLTIP_LABEL = { fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--ink-faint)" };
+
 function formatMsShort(ms: number): string {
   if (!Number.isFinite(ms)) return "";
   const iso = new Date(ms).toISOString().slice(0, 10);
   return formatShortDate(iso);
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function formatMsMonth(ms: number): string {
+  if (!Number.isFinite(ms)) return "";
+  const d = new Date(ms);
+  return `${MONTHS[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`;
 }
 
 function formatMsFull(ms: number): string {
@@ -47,7 +68,7 @@ export function SarBackscatterChart({ points, plantingDate }: SarChartProps) {
 
   if (!points || points.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded border border-[var(--border)] bg-[var(--surface-subtle)] text-xs text-[var(--text-muted)]">
+      <div className="flex h-[256px] items-center justify-center rounded-sm bg-well text-[13px] leading-[20px] text-ink-soft">
         No Sentinel-1 observations available for this field.
       </div>
     );
@@ -65,54 +86,56 @@ export function SarBackscatterChart({ points, plantingDate }: SarChartProps) {
   const maxTs = sorted[sorted.length - 1].ts;
 
   return (
-    <div className="h-64 w-full">
+    <div className="h-[256px] w-full">
       {!mounted ? (
-        <div className="h-full w-full rounded bg-[var(--surface-subtle)]" />
+        <div className="h-full w-full rounded-sm bg-well" />
       ) : (
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 256 }}>
           <LineChart data={sorted} margin={{ top: 14, right: 16, left: -12, bottom: 4 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="currentColor" strokeOpacity={0.14} />
+            <CartesianGrid stroke="var(--rule)" vertical={false} />
             <XAxis
               dataKey="ts"
               type="number"
               scale="time"
               domain={[minTs, maxTs]}
-              tickCount={7}
-              tickFormatter={(val) => formatMsShort(Number(val))}
-              tick={{ fontSize: 11, fill: "var(--text-muted)" }}
+              tickCount={10}
+              minTickGap={32}
+              tickFormatter={(val) => formatMsMonth(Number(val))}
+              tick={TICK}
+              axisLine={{ stroke: "var(--rule-strong)" }}
+              tickLine={false}
             />
             <YAxis
-              tick={{ fontSize: 11, fill: "var(--text-muted)" }}
+              tick={TICK}
+              axisLine={{ stroke: "var(--rule-strong)" }}
+              tickLine={false}
               domain={["auto", "auto"]}
               unit=" dB"
             />
             <Tooltip
-              contentStyle={{
-                backgroundColor: "var(--surface)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-                fontSize: "12px",
-              }}
-              labelFormatter={(label) => `Date: ${formatMsFull(Number(label))}`}
+              contentStyle={TOOLTIP_STYLE}
+              labelStyle={TOOLTIP_LABEL}
+              labelFormatter={(label) => formatMsFull(Number(label))}
             />
-            <Legend wrapperStyle={{ fontSize: "12px" }} />
+            <Legend iconType="plainline" wrapperStyle={{ fontSize: "12px", fontFamily: "var(--font-mono)", color: "var(--ink-soft)" }} />
             <ReferenceLine
               x={plantingTs}
-              stroke="#78716c"
+              stroke="var(--ink-faint)"
               strokeDasharray="4 4"
               label={{
                 value: "Planted",
                 position: "insideTopLeft",
-                fill: "var(--text-muted)",
-                fontSize: 11,
+                fill: "var(--ink-faint)",
+                fontSize: 12,
+                fontFamily: "var(--font-mono)",
               }}
             />
             <Line
               type="monotone"
               dataKey="vv_db"
               name="VV (dB)"
-              stroke="#2563eb"
-              strokeWidth={1.75}
+              stroke="var(--rule-control)"
+              strokeWidth={1.5}
               dot={false}
               activeDot={{ r: 4 }}
               connectNulls
@@ -122,7 +145,7 @@ export function SarBackscatterChart({ points, plantingDate }: SarChartProps) {
               type="monotone"
               dataKey="vh_db"
               name="VH (dB)"
-              stroke="#15803d"
+              stroke="var(--spot)"
               strokeWidth={2}
               dot={false}
               activeDot={{ r: 4 }}
@@ -133,8 +156,9 @@ export function SarBackscatterChart({ points, plantingDate }: SarChartProps) {
               type="monotone"
               dataKey="ratio_db"
               name="VH/VV (dB)"
-              stroke="#b45309"
-              strokeWidth={1.75}
+              stroke="var(--ink-soft)"
+              strokeDasharray="5 3"
+              strokeWidth={1.5}
               dot={false}
               activeDot={{ r: 4 }}
               connectNulls
@@ -168,7 +192,7 @@ export function BrixChart({
 
   if (!readings || readings.length === 0) {
     return (
-      <div className="flex h-56 items-center justify-center rounded border border-[var(--border)] bg-[var(--surface-subtle)] text-xs text-[var(--text-muted)]">
+      <div className="flex h-[224px] items-center justify-center rounded-sm bg-well text-[13px] leading-[20px] text-ink-soft">
         No refractometer readings recorded yet. Add a field reading below.
       </div>
     );
@@ -191,89 +215,93 @@ export function BrixChart({
   const maxTs = Math.max(sorted[sorted.length - 1].ts, p90Ts, baselineTs) + padMs;
 
   return (
-    <div className="space-y-2">
-      <div className="h-60 w-full">
+    <div className="flex flex-col gap-12">
+      <div className="h-[240px] w-full">
         {!mounted ? (
-          <div className="h-full w-full rounded bg-[var(--surface-subtle)]" />
+          <div className="h-full w-full rounded-sm bg-well" />
         ) : (
           <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 240 }}>
             <LineChart data={sorted} margin={{ top: 18, right: 16, left: -12, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="currentColor" strokeOpacity={0.14} />
+              <CartesianGrid stroke="var(--rule)" vertical={false} />
               <XAxis
                 dataKey="ts"
                 type="number"
                 scale="time"
                 domain={[minTs, maxTs]}
                 tickCount={6}
+                minTickGap={32}
                 tickFormatter={(val) => formatMsShort(Number(val))}
-                tick={{ fontSize: 11, fill: "var(--text-muted)" }}
+                tick={TICK}
+              axisLine={{ stroke: "var(--rule-strong)" }}
+              tickLine={false}
               />
               <YAxis
                 domain={[
                   (dataMin: number) => Math.min(11, Math.floor(dataMin - 1)),
                   (dataMax: number) => Math.max(20, Math.ceil(dataMax + 1)),
                 ]}
-                tick={{ fontSize: 11, fill: "var(--text-muted)" }}
+                tick={TICK}
+              axisLine={{ stroke: "var(--rule-strong)" }}
+              tickLine={false}
                 unit="°"
               />
               <Tooltip
-                contentStyle={{
-                  backgroundColor: "var(--surface)",
-                  borderColor: "var(--border)",
-                  color: "var(--text)",
-                  fontSize: "12px",
-                }}
-                labelFormatter={(label) => `Date: ${formatMsFull(Number(label))}`}
+                contentStyle={TOOLTIP_STYLE}
+              labelStyle={TOOLTIP_LABEL}
+                labelFormatter={(label) => formatMsFull(Number(label))}
               />
               <ReferenceArea
                 x1={p10Ts}
                 x2={p90Ts}
-                fill="#16a34a"
-                fillOpacity={0.14}
+                fill="var(--spot)"
+                fillOpacity={0.1}
                 ifOverflow="extendDomain"
               />
               <ReferenceLine
                 y={cuttingLevel}
-                stroke="#15803d"
+                stroke="var(--positive)"
                 strokeDasharray="4 4"
                 label={{
-                  value: `Cutting level (${cuttingLevel.toFixed(1)}°)`,
+                  value: `Cutting level ${cuttingLevel.toFixed(1)}°`,
                   position: "insideBottomLeft",
-                  fill: "#15803d",
-                  fontSize: 11,
+                  fill: "var(--positive)",
+                  fontSize: 12,
+                  fontFamily: "var(--font-mono)",
                 }}
               />
               <ReferenceLine
                 x={p50Ts}
-                stroke="#15803d"
-                strokeWidth={1.75}
+                stroke="var(--spot)"
+                strokeWidth={1.5}
                 strokeDasharray="3 3"
                 label={{
-                  value: `p50 (${formatShortDate(p50)})`,
+                  value: `p50 ${formatShortDate(p50)}`,
                   position: "top",
-                  fill: "#15803d",
-                  fontSize: 11,
+                  fill: "var(--spot)",
+                  fontSize: 12,
+                  fontFamily: "var(--font-mono)",
                 }}
               />
               <ReferenceLine
                 x={baselineTs}
-                stroke="#64748b"
+                stroke="var(--rule-control)"
                 strokeWidth={1.5}
                 strokeDasharray="4 4"
                 label={{
-                  value: `Baseline (${formatShortDate(baselineDate)})`,
+                  value: `Baseline ${formatShortDate(baselineDate)}`,
                   position: "insideBottomRight",
-                  fill: "var(--text-muted)",
-                  fontSize: 11,
+                  fill: "var(--ink-faint)",
+                  fontSize: 12,
+                  fontFamily: "var(--font-mono)",
                 }}
               />
               <Line
                 type="monotone"
                 dataKey="brix"
                 name="Brix (°)"
-                stroke="#b45309"
+                stroke="var(--ink)"
                 strokeWidth={2}
-                dot={{ r: 4, fill: "#b45309", stroke: "#ffffff", strokeWidth: 1.5 }}
+                dot={{ r: 4, fill: "var(--ink)", stroke: "var(--paper)", strokeWidth: 1.5 }}
                 activeDot={{ r: 5.5 }}
                 connectNulls
                 isAnimationActive={false}
@@ -282,18 +310,22 @@ export function BrixChart({
           </ResponsiveContainer>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-3 rounded-sm bg-emerald-600/20 border border-emerald-600/40" />
-          p10–p90 interval ({formatShortDate(p10)} – {formatShortDate(p90)})
+      <div className="meta flex flex-wrap items-center gap-x-16 gap-y-4 text-ink-faint">
+        <span className="inline-flex items-center gap-8">
+          <span className="inline-block h-[10px] w-12 rounded-[2px] bg-spot opacity-30" aria-hidden="true" />
+          p10–p90 interval {formatShortDate(p10)} – {formatShortDate(p90)}
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-0.5 w-3 bg-emerald-700" />
-          p50 median ({formatShortDate(p50)})
+        <span className="inline-flex items-center gap-8">
+          <span className="inline-block h-2 w-12 bg-spot" aria-hidden="true" />
+          p50 median {formatShortDate(p50)}
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-0.5 w-3 bg-slate-500" />
-          Planting-date baseline ({formatShortDate(baselineDate)})
+        <span className="inline-flex items-center gap-8">
+          <span className="inline-block h-2 w-12 bg-rule-control" aria-hidden="true" />
+          Planting-date baseline {formatShortDate(baselineDate)}
+        </span>
+        <span className="inline-flex items-center gap-8">
+          <span className="inline-block h-2 w-12 bg-positive" aria-hidden="true" />
+          Cutting level
         </span>
       </div>
     </div>

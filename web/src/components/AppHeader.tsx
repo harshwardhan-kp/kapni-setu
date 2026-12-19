@@ -18,70 +18,66 @@ export function AppHeader() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="no-print border-b border-[var(--border)] bg-[var(--surface)]">
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 py-2.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-baseline gap-2.5">
-            <span className="text-lg font-semibold tracking-tight text-[var(--text)]">
-              KapniSetu
-            </span>
-            <span className="hidden text-xs text-[var(--text-muted)] sm:inline">
-              eYIC 2026–27 · Team spark #1461
-            </span>
+    <header className="no-print sticky top-0 z-20 bg-paper shadow-[inset_0_-1px_0_var(--rule)]">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-16 py-8 sm:px-32 lg:h-[56px] lg:flex-row lg:items-center lg:gap-40 lg:py-0">
+        <div className="flex items-center justify-between gap-16">
+          <Link href="/" className="flex items-baseline gap-12 no-underline">
+            <span className="font-serif text-[28px] leading-[32px] text-ink">KapniSetu</span>
+            <span className="meta hidden text-ink-faint sm:inline">eYIC 2026–27 · Team spark #1461</span>
           </Link>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:opacity-85 lg:hidden"
-          >
-            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            <span>{theme === "dark" ? "Light" : "Dark"}</span>
-          </button>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} className="lg:hidden" />
         </div>
 
-        <p className="text-[11px] text-[var(--text-muted)] sm:hidden">
-          eYIC 2026–27 · Team spark #1461
-        </p>
-
-        <div className="flex items-center justify-between gap-2">
-          <nav
-            aria-label="Primary navigation"
-            className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0"
-          >
+        <nav aria-label="Primary navigation" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+          <ul className="flex items-center gap-24 py-8 lg:py-0">
             {NAV_ITEMS.map((item) => {
               const active =
                 item.href === "/"
                   ? pathname === "/" || pathname.startsWith("/field/")
                   : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`rounded px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm ${
-                    active
-                      ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                      : "text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
-                  }`}
-                >
-                  {item.label}
-                </Link>
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className="fo-navlink whitespace-nowrap"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
               );
             })}
-          </nav>
+          </ul>
+        </nav>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="hidden items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:opacity-85 lg:inline-flex"
-          >
-            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            <span>{theme === "dark" ? "Light" : "Dark"}</span>
-          </button>
-        </div>
+        <ThemeToggle theme={theme} onToggle={toggleTheme} className="hidden lg:ml-auto lg:inline-flex" />
       </div>
     </header>
+  );
+}
+
+function ThemeToggle({
+  theme,
+  onToggle,
+  className = "",
+}: {
+  theme: "light" | "dark";
+  onToggle: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={theme === "dark" ? "Switch to paper edition" : "Switch to night edition"}
+      className={`fo-btn fo-btn--ghost fo-btn--sm ${className}`}
+    >
+      {theme === "dark" ? (
+        <Sun className="h-16 w-16" strokeWidth={1.5} aria-hidden="true" />
+      ) : (
+        <Moon className="h-16 w-16" strokeWidth={1.5} aria-hidden="true" />
+      )}
+      <span>{theme === "dark" ? "Paper" : "Night"}</span>
+    </button>
   );
 }

@@ -3,7 +3,7 @@
 import area from "@turf/area";
 import { polygon } from "@turf/helpers";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { Download, LocateFixed, MapPin, RotateCcw, Trash2 } from "lucide-react";
+import { CircleAlert, CircleCheck, ChevronDown, Download, LocateFixed, MapPin, RotateCcw, Trash2 } from "lucide-react";
 import {
   BoundaryCaptureMap,
   type CornerPoint,
@@ -15,6 +15,8 @@ import {
   savePendingRegistration,
 } from "@/lib/storage";
 import type { FieldSeason, PendingRegistration } from "@/lib/types";
+import { formatFullDate } from "@/lib/dates";
+import { Page, PageHeader, Panel, PanelHead, Segmented, iconProps } from "@/components/folio";
 
 export default function RegisterFieldPage() {
   const [farmer, setFarmer] = useState("");
@@ -166,44 +168,30 @@ export default function RegisterFieldPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-4 px-3 py-4 sm:px-6 sm:py-5">
-      <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-        <h1 className="text-lg font-semibold text-[var(--text)]">Register sugarcane field</h1>
-        <p className="mt-1 text-xs text-[var(--text-muted)]">
-          Phone-first cane registration. Walk the field corners with phone GPS or tap the corners on
-          satellite imagery. Saved locally in this browser until exported as GeoJSON.
-        </p>
-      </section>
+    <Page className="flex max-w-[1200px] flex-col gap-32">
+      <PageHeader
+        title="Register a cane field"
+        dek="Walk the field corners with phone GPS, or tap them on satellite imagery. Registrations stay in this browser until you export them as GeoJSON for the pipeline."
+      />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Boundary capture */}
-        <section className="lg:col-span-7 space-y-3 rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[var(--text)]">1. Field boundary</h2>
-            <div className="inline-flex rounded border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setCaptureMode("gps")}
-                className={`rounded px-2.5 py-1 font-medium ${
-                  captureMode === "gps"
-                    ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                    : "text-[var(--text-muted)]"
-                }`}
-              >
-                Walk corners (GPS)
-              </button>
-              <button
-                type="button"
-                onClick={() => setCaptureMode("map")}
-                className={`rounded px-2.5 py-1 font-medium ${
-                  captureMode === "map"
-                    ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                    : "text-[var(--text-muted)]"
-                }`}
-              >
-                Tap on map
-              </button>
+      <div className="grid grid-cols-1 gap-24 lg:grid-cols-12">
+        <Panel className="flex flex-col gap-16 lg:col-span-7" aria-labelledby="step-boundary">
+          <div className="flex flex-wrap items-start justify-between gap-12">
+            <div className="flex flex-col gap-4">
+              <span className="meta text-ink-faint">Step 1 of 2</span>
+              <h2 id="step-boundary" className="fo-card-title">
+                Field boundary
+              </h2>
             </div>
+            <Segmented
+              label="Capture method"
+              value={captureMode}
+              onChange={setCaptureMode}
+              options={[
+                { value: "gps", label: "Walk corners (GPS)" },
+                { value: "map", label: "Tap on map" },
+              ]}
+            />
           </div>
 
           <BoundaryCaptureMap
@@ -216,156 +204,162 @@ export default function RegisterFieldPage() {
             focusCenter={focusCenter}
           />
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-8">
             {captureMode === "gps" ? (
               <button
                 type="button"
                 onClick={handleAddCornerGps}
                 disabled={gpsBusy}
-                className="inline-flex items-center gap-1.5 rounded bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] hover:opacity-90 disabled:opacity-60"
+                aria-busy={gpsBusy}
+                className="fo-btn fo-btn--primary fo-btn--lg"
               >
-                <MapPin className="h-4 w-4" />
-                {gpsBusy ? "Getting GPS..." : "Add corner here"}
+                {gpsBusy ? <span className="fo-spinner" aria-hidden="true" /> : <MapPin {...iconProps} />}
+                {gpsBusy ? "Reading GPS" : "Add corner here"}
               </button>
             ) : (
               <button
                 type="button"
                 onClick={handleCenterOnMe}
                 disabled={gpsBusy}
-                className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-xs font-medium text-[var(--text)]"
+                aria-busy={gpsBusy}
+                className="fo-btn fo-btn--lg"
               >
-                <LocateFixed className="h-4 w-4" />
-                Center on my GPS
+                {gpsBusy ? <span className="fo-spinner" aria-hidden="true" /> : <LocateFixed {...iconProps} />}
+                Centre on my GPS
               </button>
             )}
-
             <button
               type="button"
               onClick={() => setCorners((prev) => prev.slice(0, -1))}
               disabled={corners.length === 0}
-              className="inline-flex items-center gap-1 rounded border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text)] disabled:opacity-40"
+              className="fo-btn fo-btn--ghost fo-btn--lg"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw {...iconProps} />
               Undo corner
             </button>
-
             <button
               type="button"
               onClick={() => setCorners([])}
               disabled={corners.length === 0}
-              className="rounded border border-[var(--border)] px-3 py-2 text-xs text-[var(--text-muted)] disabled:opacity-40"
+              className="fo-btn fo-btn--ghost fo-btn--lg"
             >
-              Clear
+              Clear corners
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 rounded border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5 text-xs">
-            <div>
-              <div className="text-[var(--text-muted)]">Corners</div>
-              <div className="font-mono font-semibold text-[var(--text)]">{corners.length}</div>
-            </div>
-            <div>
-              <div className="text-[var(--text-muted)]">Area (Turf)</div>
-              <div className="font-mono font-semibold text-[var(--text)]">
-                {computedAreaHa > 0
-                  ? `${computedAreaHa.toFixed(2)} ha (${(computedAreaHa * 2.471).toFixed(2)} ac)`
-                  : "Need 3+ corners"}
-              </div>
-            </div>
-            <div>
-              <div className="text-[var(--text-muted)]">GPS accuracy</div>
-              <div className="font-mono font-semibold text-[var(--text)]">
-                {lastAccuracyM !== null ? `±${lastAccuracyM} m` : "—"}
-              </div>
-            </div>
+          <dl className="m-0 grid grid-cols-1 divide-y divide-rule overflow-hidden rounded-sm bg-paper-raised shadow-[var(--shadow-ring)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <Readout label="Corners">{corners.length}</Readout>
+            <Readout label="Area">
+              {computedAreaHa > 0 ? (
+                <>
+                  {computedAreaHa.toFixed(2)} ha{" "}
+                  <span className="meta text-ink-faint">{(computedAreaHa * 2.471).toFixed(2)} ac</span>
+                </>
+              ) : (
+                <span className="text-[14px] leading-[20px] text-ink-faint">Needs 3 corners</span>
+              )}
+            </Readout>
+            <Readout label="GPS accuracy">{lastAccuracyM !== null ? `±${lastAccuracyM} m` : "—"}</Readout>
+          </dl>
+
+          {gpsStatus && (
+            <p className="fo-help" role="status">
+              {gpsStatus}
+            </p>
+          )}
+        </Panel>
+
+        <Panel className="lg:col-span-5" aria-labelledby="step-details">
+          <div className="flex flex-col gap-4">
+            <span className="meta text-ink-faint">Step 2 of 2</span>
+            <h2 id="step-details" className="fo-card-title">
+              Cane and farmer details
+            </h2>
           </div>
-
-          {gpsStatus && <p className="text-xs text-[var(--text-muted)]">{gpsStatus}</p>}
-        </section>
-
-        {/* Registration details form */}
-        <section className="lg:col-span-5 rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-          <h2 className="text-sm font-semibold text-[var(--text)]">2. Cane &amp; farmer details</h2>
-          <form onSubmit={handleSave} className="mt-3 space-y-3 text-xs">
-            <div>
-              <label className="block font-medium text-[var(--text-muted)]">Farmer name *</label>
+          <form onSubmit={handleSave} className="mt-20 flex flex-col gap-16">
+            <Field id="reg-farmer" label="Farmer name" required>
               <input
+                id="reg-farmer"
                 type="text"
                 required
                 value={farmer}
                 onChange={(e) => setFarmer(e.target.value)}
-                placeholder="e.g. Suresh Pawar"
-                className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-sm text-[var(--text)]"
+                placeholder="Suresh Pawar"
+                className="fo-input fo-input--lg"
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block font-medium text-[var(--text-muted)]">Mobile phone (SMS)</label>
+            <Field id="reg-phone" label="Mobile for SMS" hint="10 digits">
               <input
+                id="reg-phone"
                 type="tel"
+                inputMode="numeric"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g. 9822012345"
-                className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-sm font-mono text-[var(--text)]"
+                placeholder="98220 12345"
+                className="fo-input fo-input--lg font-mono"
               />
-            </div>
+            </Field>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              <div>
-                <label className="block font-medium text-[var(--text-muted)]">Village *</label>
+            <div className="grid grid-cols-2 gap-12">
+              <Field id="reg-village" label="Village" required>
                 <input
+                  id="reg-village"
                   type="text"
                   required
                   value={village}
                   onChange={(e) => setVillage(e.target.value)}
                   placeholder="Malegaon Bk"
-                  className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-sm text-[var(--text)]"
+                  className="fo-input fo-input--lg"
                 />
-              </div>
-              <div>
-                <label className="block font-medium text-[var(--text-muted)]">Taluka</label>
+              </Field>
+              <Field id="reg-taluka" label="Taluka">
                 <input
+                  id="reg-taluka"
                   type="text"
                   value={taluka}
                   onChange={(e) => setTaluka(e.target.value)}
-                  className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-sm text-[var(--text)]"
+                  className="fo-input fo-input--lg"
                 />
-              </div>
+              </Field>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              <div>
-                <label className="block font-medium text-[var(--text-muted)]">Season *</label>
-                <select
-                  value={season}
-                  onChange={(e) => setSeason(e.target.value as FieldSeason)}
-                  className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-sm text-[var(--text)]"
-                >
-                  <option value="Adsali">Adsali (16–18 mo)</option>
-                  <option value="Pre-seasonal">Pre-seasonal (14–15 mo)</option>
-                  <option value="Suru">Suru (12 mo)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block font-medium text-[var(--text-muted)]">Planting date *</label>
+            <div className="grid grid-cols-2 gap-12">
+              <Field id="reg-season" label="Season" required>
+                <div className="fo-control">
+                  <select
+                    id="reg-season"
+                    value={season}
+                    onChange={(e) => setSeason(e.target.value as FieldSeason)}
+                    className="fo-input fo-input--lg fo-select appearance-none"
+                  >
+                    <option value="Adsali">Adsali, 16–18 mo</option>
+                    <option value="Pre-seasonal">Pre-seasonal, 14–15 mo</option>
+                    <option value="Suru">Suru, 12 mo</option>
+                  </select>
+                  <ChevronDown {...iconProps} className="fo-icon fo-select-chevron" />
+                </div>
+              </Field>
+              <Field id="reg-planted" label="Planting date" required>
                 <input
+                  id="reg-planted"
                   type="date"
                   required
                   value={plantingDate}
                   onChange={(e) => setPlantingDate(e.target.value)}
-                  className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-sm font-mono text-[var(--text)]"
+                  className="fo-input fo-input--lg"
                 />
-              </div>
+              </Field>
             </div>
 
-            <div>
-              <label className="block font-medium text-[var(--text-muted)]">Sugarcane variety</label>
+            <Field id="reg-variety" label="Variety">
               <input
+                id="reg-variety"
                 type="text"
                 list="cane-varieties"
                 value={variety}
                 onChange={(e) => setVariety(e.target.value)}
-                className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-sm text-[var(--text)]"
+                className="fo-input fo-input--lg"
               />
               <datalist id="cane-varieties">
                 <option value="Co 86032" />
@@ -374,99 +368,90 @@ export default function RegisterFieldPage() {
                 <option value="Co 92005" />
                 <option value="MS 10001" />
               </datalist>
-            </div>
+            </Field>
 
             {formMsg && (
               <div
-                className={`rounded border p-2.5 text-xs ${
-                  formMsg.type === "ok"
-                    ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
-                    : "border-red-300 bg-red-50 text-red-900 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200"
-                }`}
+                role={formMsg.type === "err" ? "alert" : "status"}
+                className={`fo-callout ${formMsg.type === "ok" ? "fo-callout--positive" : "fo-callout--negative"}`}
               >
-                {formMsg.text}
+                {formMsg.type === "ok" ? <CircleCheck {...iconProps} /> : <CircleAlert {...iconProps} />}
+                <div className="fo-callout-text">
+                  <p className="fo-callout-body text-ink">{formMsg.text}</p>
+                </div>
               </div>
             )}
 
-            <button
-              type="submit"
-              className="w-full rounded bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-[var(--accent-fg)] hover:opacity-90"
-            >
+            <button type="submit" className="fo-btn fo-btn--primary fo-btn--lg w-full">
               Save registration
             </button>
           </form>
-        </section>
+        </Panel>
       </div>
 
-      {/* Pending registrations */}
-      <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold text-[var(--text)]">
-              Pending registrations ({pending.length})
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">
-              Stored in browser localStorage. Export GeoJSON to add into the pipeline.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleExportGeoJSON}
-            disabled={pending.length === 0}
-            className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:opacity-85 disabled:opacity-40"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Export GeoJSON
-          </button>
-        </div>
+      <Panel aria-labelledby="pending-heading" className="flex flex-col gap-20">
+        <PanelHead
+          title={
+            <span id="pending-heading">
+              Saved on this device <span className="meta text-ink-faint">{pending.length}</span>
+            </span>
+          }
+          meta="Stored in this browser. Export GeoJSON to add them to the pipeline."
+          end={
+            <button
+              type="button"
+              onClick={handleExportGeoJSON}
+              disabled={pending.length === 0}
+              className="fo-btn"
+            >
+              <Download {...iconProps} />
+              Export GeoJSON
+            </button>
+          }
+        />
 
         {pending.length === 0 ? (
-          <p className="mt-3 text-xs text-[var(--text-muted)]">
-            No pending registrations saved on this device yet.
+          <p className="m-0 text-[14px] leading-[20px] text-ink-soft">
+            Nothing saved yet. Registrations you save appear here.
           </p>
         ) : (
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <div className="fo-table-wrap">
+            <table className="fo-table">
               <thead>
-                <tr className="border-b border-[var(--border)] text-[var(--text-muted)]">
-                  <th className="py-1.5 pr-3 font-medium">ID</th>
-                  <th className="py-1.5 pr-3 font-medium">Farmer</th>
-                  <th className="py-1.5 pr-3 font-medium">Village</th>
-                  <th className="py-1.5 pr-3 font-medium">Season</th>
-                  <th className="py-1.5 pr-3 font-medium">Planted</th>
-                  <th className="py-1.5 pr-3 font-medium">Area</th>
-                  <th className="py-1.5 pr-3 font-medium">Mode</th>
-                  <th className="py-1.5 text-right font-medium">Remove</th>
+                <tr>
+                  <th>ID</th>
+                  <th>Farmer</th>
+                  <th>Village</th>
+                  <th>Season</th>
+                  <th>Planted</th>
+                  <th className="fo-num">Area</th>
+                  <th>Captured by</th>
+                  <th className="text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border)]">
+              <tbody>
                 {pending.map((reg) => (
                   <tr key={reg.id}>
-                    <td className="py-2 pr-3 font-mono font-semibold">{reg.id}</td>
-                    <td className="py-2 pr-3">
-                      <div>{reg.farmer}</div>
-                      {reg.phone && (
-                        <div className="font-mono text-[11px] text-[var(--text-muted)]">
-                          {reg.phone}
-                        </div>
-                      )}
+                    <td className="fo-table-key font-mono text-[13px]">{reg.id}</td>
+                    <td className="py-12">
+                      <div className="text-ink">{reg.farmer}</div>
+                      {reg.phone && <div className="meta text-ink-faint">{reg.phone}</div>}
                     </td>
-                    <td className="py-2 pr-3">
-                      {reg.village} ({reg.taluka})
+                    <td>
+                      {reg.village}, {reg.taluka}
                     </td>
-                    <td className="py-2 pr-3">{reg.season}</td>
-                    <td className="py-2 pr-3 font-mono">{reg.planting_date}</td>
-                    <td className="py-2 pr-3 font-mono">{reg.area_ha} ha</td>
-                    <td className="py-2 pr-3 uppercase font-mono text-[11px]">
-                      {reg.capture_mode}
-                    </td>
-                    <td className="py-2 text-right">
+                    <td>{reg.season}</td>
+                    <td className="whitespace-nowrap tabular-nums">{formatFullDate(reg.planting_date)}</td>
+                    <td className="fo-num whitespace-nowrap">{reg.area_ha} ha</td>
+                    <td className="meta">{reg.capture_mode === "gps" ? "GPS walk" : "Map taps"}</td>
+                    <td className="text-right">
                       <button
                         type="button"
                         onClick={() => setPendingOverride(deletePendingRegistration(reg.id))}
-                        className="inline-flex items-center gap-1 text-red-700 hover:underline dark:text-red-400"
+                        aria-label={`Delete ${reg.id}`}
+                        className="fo-btn fo-btn--ghost fo-btn--sm text-negative"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 {...iconProps} />
                         Delete
                       </button>
                     </td>
@@ -476,7 +461,40 @@ export default function RegisterFieldPage() {
             </table>
           </div>
         )}
-      </section>
+      </Panel>
+    </Page>
+  );
+}
+
+function Field({
+  id,
+  label,
+  hint,
+  required = false,
+  children,
+}: {
+  id: string;
+  label: string;
+  hint?: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="fo-field">
+      <label htmlFor={id} className="fo-label">
+        <span>{label}</span>
+        <span className="fo-label-hint">{required ? "Required" : hint ?? "Optional"}</span>
+      </label>
+      {children}
+    </div>
+  );
+}
+
+function Readout({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-4 px-16 py-12">
+      <dt className="meta text-ink-faint">{label}</dt>
+      <dd className="m-0 text-[16px] font-medium leading-[24px] text-ink tabular-nums">{children}</dd>
     </div>
   );
 }

@@ -131,7 +131,7 @@ export function BoundaryCaptureMap({
         source: "capture",
         filter: ["==", "$type", "Polygon"],
         paint: {
-          "fill-color": "#22c55e",
+          "fill-color": "#62c69a",
           "fill-opacity": 0.35,
         },
       });
@@ -142,7 +142,7 @@ export function BoundaryCaptureMap({
         source: "capture",
         filter: ["in", "$type", "Polygon", "LineString"],
         paint: {
-          "line-color": "#fde047",
+          "line-color": "#f27a52",
           "line-width": 2.5,
         },
       });
@@ -154,8 +154,8 @@ export function BoundaryCaptureMap({
         filter: ["==", "$type", "Point"],
         paint: {
           "circle-radius": 6,
-          "circle-color": "#ffffff",
-          "circle-stroke-color": "#14532d",
+          "circle-color": "#f9f8f6",
+          "circle-stroke-color": "#151412",
           "circle-stroke-width": 2,
         },
       });
@@ -200,9 +200,9 @@ export function BoundaryCaptureMap({
   }, [focusCenter]);
 
   return (
-    <div className="overflow-hidden rounded border border-[var(--border)] bg-[var(--surface-subtle)]">
+    <div className="overflow-hidden rounded-sm bg-well-hover">
       <div ref={containerRef} className="h-[300px] w-full sm:h-[360px]" />
-      <div className="border-t border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[11px] text-[var(--text-muted)]">
+      <div className="meta px-12 py-8 text-ink-faint shadow-[inset_0_1px_0_var(--rule)]">
         {tapEnabled
           ? "Tap on the satellite map to mark each corner of the field."
           : "GPS walk mode: corners added from your phone GPS appear on the map."}

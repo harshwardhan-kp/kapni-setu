@@ -211,17 +211,17 @@ export function FieldMap({
             "line-color": [
               "case",
               ["==", ["get", "selected"], 1],
-              "#ffffff",
+              "#f9f8f6",
               [
                 "match",
                 ["get", "status"],
                 "ripe",
-                "#bbf7d0",
+                STATUS_META.ripe.mapFill,
                 "test_now",
-                "#fde68a",
+                STATUS_META.test_now.mapFill,
                 "soon",
-                "#bae6fd",
-                "#e2e8f0",
+                STATUS_META.soon.mapFill,
+                STATUS_META.growing.mapFill,
               ],
             ],
             "line-width": ["case", ["==", ["get", "selected"], 1], 3.5, 2],
@@ -254,8 +254,8 @@ export function FieldMap({
             "circle-stroke-color": [
               "case",
               ["==", ["get", "selected"], 1],
-              "#ffffff",
-              "#111827",
+              "#f9f8f6",
+              "#151412",
             ],
             "circle-stroke-width": ["case", ["==", ["get", "selected"], 1], 2.5, 1.5],
             "circle-opacity": [
@@ -311,9 +311,9 @@ export function FieldMap({
           })
             .setLngLat(e.lngLat)
             .setHTML(
-              `<div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.35;color:#182018;">
-                <strong>#${props.rank} ${props.id}</strong> · ${props.village}<br/>
-                <span>${label} · Est. ${props.p50}</span>
+              `<div style="font-family:var(--font-sans);font-size:13px;line-height:20px;color:#151412;">
+                <span style="font-weight:500">${props.id}</span> · ${props.village}<br/>
+                <span style="font-family:var(--font-mono);font-size:12px;line-height:16px;color:#65625c">Rank ${props.rank} · ${label} · p50 ${props.p50}</span>
               </div>`
             )
             .addTo(map);
@@ -390,15 +390,16 @@ export function FieldMap({
   }, [fields, fieldsKey, selectedId]);
 
   return (
-    <div className="relative overflow-hidden rounded border border-[var(--border)] bg-[var(--surface-subtle)]">
+    <div className="relative overflow-hidden rounded-lg bg-well">
       <div ref={containerRef} className={`w-full ${heightClass}`} />
-      <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--text-muted)]">
-        <span className="font-medium text-[var(--text)]">Map key:</span>
+      <div className="flex flex-wrap items-center gap-x-16 gap-y-8 px-16 py-12 meta text-ink-faint shadow-[inset_0_1px_0_var(--rule)]">
+        <span className="text-ink-soft">Map key</span>
         {(["ripe", "test_now", "soon", "growing"] as const).map((status) => (
-          <span key={status} className="inline-flex items-center gap-1.5">
+          <span key={status} className="inline-flex items-center gap-8">
             <span
-              className="inline-block h-2.5 w-2.5 rounded-sm border border-black/20"
+              className="inline-block h-[10px] w-[10px] rounded-xs shadow-[0_0_0_1px_var(--rule-strong)]"
               style={{ backgroundColor: STATUS_META[status].mapFill }}
+              aria-hidden="true"
             />
             {STATUS_META[status].label}
           </span>
