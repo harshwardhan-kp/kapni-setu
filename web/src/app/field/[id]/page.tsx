@@ -7,7 +7,9 @@ import { ArrowLeft, ExternalLink, MessageSquare, Plus, Trash2 } from "lucide-rea
 import { BrixChart, SarBackscatterChart } from "@/components/FieldCharts";
 import { FieldMap } from "@/components/FieldMap";
 import { PredictionIntervalBar } from "@/components/PredictionIntervalBar";
+import { SmsPreview } from "@/components/SmsPreview";
 import { StatusBadge, SyntheticBadge } from "@/components/StatusBadge";
+import { DefRow, ErrorNotice, Loading, Page, Panel, PanelHead, iconProps } from "@/components/folio";
 import { loadFieldDetail } from "@/lib/data";
 import {
   diffDays,
@@ -74,39 +76,31 @@ export default function FieldDetailPage() {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8">
-        <div className="rounded border border-red-300 bg-red-50 p-4 text-sm text-red-900">
-          {error}
-        </div>
-      </div>
+      <Page>
+        <ErrorNotice title={`Field ${fieldId} did not load`}>{error}. Go back to the harvest board and try again.</ErrorNotice>
+      </Page>
     );
   }
 
   if (!detail) {
-    return (
-      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6">
-        <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--text-muted)]">
-          Loading field {fieldId}...
-        </div>
-      </div>
-    );
+    return <Loading>Loading field {fieldId}</Loading>;
   }
 
   if (!detail.field) {
     return (
-      <div className="mx-auto max-w-6xl space-y-4 px-3 py-6 sm:px-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm text-[var(--accent)] hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Harvest board
+      <Page className="flex flex-col gap-24">
+        <Link href="/" className="fo-btn fo-btn--ghost fo-btn--sm self-start">
+          <ArrowLeft {...iconProps} />
+          Harvest board
         </Link>
-        <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-sm">
-          Field <span className="font-mono font-semibold">{fieldId}</span> was not found in{" "}
-          {detail.usingFixtures ? "fixtures" : "/data/fields.geojson"}.
+        <div className="fo-empty rounded-md bg-well">
+          <p className="fo-empty-title">Field not found</p>
+          <p className="fo-empty-body">
+            {fieldId} is not in {detail.usingFixtures ? "the fixtures" : "/data/fields.geojson"}. Check the ID on the
+            harvest board.
+          </p>
         </div>
-      </div>
+      </Page>
     );
   }
 
@@ -128,94 +122,93 @@ export default function FieldDetailPage() {
   const marMeta = countSmsSegments(marathiSms);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 px-3 py-4 sm:px-6 sm:py-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)] hover:underline sm:text-sm"
-        >
-          <ArrowLeft className="h-4 w-4" />
+    <Page className="flex flex-col gap-32">
+      <div className="flex flex-col gap-20">
+        <Link href="/" className="fo-btn fo-btn--ghost fo-btn--sm -ml-12 self-start">
+          <ArrowLeft {...iconProps} />
           Harvest board
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowAddBrix((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-subtle)]"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add refractometer reading
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowSmsPreview((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[var(--accent-fg)] hover:opacity-90"
-          >
-            <MessageSquare className="h-3.5 w-3.5" />
-            Preview farmer SMS
-          </button>
-        </div>
-      </div>
-
-      {/* Header summary card */}
-      <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg font-semibold text-[var(--text)]">
-                <span className="font-mono">#{prediction.rank}</span> {properties.name} (
-                <span className="font-mono">{field.id}</span>)
-              </h1>
+        <header className="flex flex-col gap-20 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex min-w-0 flex-col gap-8">
+            <p className="meta m-0 text-ink-faint">
+              Rank {prediction.rank} · {field.id}
+            </p>
+            <div className="flex flex-wrap items-center gap-12">
+              <h1 className="display-s m-0 text-ink">{properties.name}</h1>
               <StatusBadge status={prediction.status} />
               {field.synthetic && <SyntheticBadge />}
             </div>
-            <p className="mt-1 text-sm text-[var(--text-muted)]">
+            <p className="m-0 text-[16px] leading-[24px] text-ink-soft">
               {properties.village}, {properties.taluka} · {properties.farmer} · {properties.area_ha} ha
             </p>
           </div>
 
-          <a
-            href={googleMapsDirectionsUrl(lon, lat)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 self-start rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:opacity-85"
-          >
-            Google Maps directions
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
+          <div className="no-print flex flex-wrap items-center gap-8">
+            <a
+              href={googleMapsDirectionsUrl(lon, lat)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fo-btn fo-btn--ghost"
+            >
+              Get directions
+              <ExternalLink {...iconProps} />
+            </a>
+            <button
+              type="button"
+              onClick={() => setShowSmsPreview((v) => !v)}
+              aria-expanded={showSmsPreview}
+              className="fo-btn"
+            >
+              <MessageSquare {...iconProps} />
+              Preview farmer SMS
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowAddBrix((v) => !v)}
+              aria-expanded={showAddBrix}
+              className="fo-btn fo-btn--primary"
+            >
+              <Plus {...iconProps} />
+              Add Brix reading
+            </button>
+          </div>
+        </header>
 
-        <div className="mt-3 rounded border border-[var(--border)] bg-[var(--surface-subtle)] p-3 text-sm text-[var(--text)]">
-          <span className="font-medium">Why ranked here: </span>
-          {prediction.reason}
+        <div className="fo-callout">
+          <div className="fo-callout-text">
+            <p className="fo-callout-title">Why it is ranked here</p>
+            <p className="fo-callout-body">{prediction.reason}</p>
+          </div>
         </div>
-      </section>
+      </div>
 
-      {/* Optional Add Brix form */}
       {showAddBrix && (
-        <section className="rounded border border-[var(--accent)] bg-[var(--surface)] p-4">
-          <h2 className="text-sm font-semibold text-[var(--text)]">
-            Record refractometer reading (saved in browser localStorage)
-          </h2>
-          <form onSubmit={handleAddBrix} className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
-            <div>
-              <label className="block text-xs font-medium text-[var(--text-muted)]">
+        <section className="rounded-md bg-paper-raised p-24 shadow-[var(--shadow-ring)]" aria-labelledby="add-brix">
+          <PanelHead
+            title={<span id="add-brix">Record a refractometer reading</span>}
+            meta="Saved in this browser (localStorage). Export from the register page."
+          />
+          <form onSubmit={handleAddBrix} className="mt-20 flex flex-col gap-16 sm:flex-row sm:items-end">
+            <div className="fo-field">
+              <label className="fo-label" htmlFor="brix-date">
                 Sample date
               </label>
               <input
+                id="brix-date"
                 type="date"
                 value={brixDate}
                 onChange={(e) => setBrixDate(e.target.value)}
                 required
-                className="mt-1 rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-sm text-[var(--text)]"
+                className="fo-input sm:w-[176px]"
               />
             </div>
-            <div>
-              <label className="block text-xs font-medium text-[var(--text-muted)]">
-                Brix (°) — cutting level {cuttingLevel.toFixed(1)}°
+            <div className="fo-field">
+              <label className="fo-label" htmlFor="brix-value">
+                Brix (°) <span className="fo-label-hint">cutting level {cuttingLevel.toFixed(1)}°</span>
               </label>
               <input
+                id="brix-value"
                 type="number"
                 step="0.1"
                 min="5"
@@ -223,206 +216,119 @@ export default function FieldDetailPage() {
                 value={brixValue}
                 onChange={(e) => setBrixValue(e.target.value)}
                 required
-                className="mt-1 w-36 rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-sm font-mono text-[var(--text)]"
+                aria-invalid={brixError ? true : undefined}
+                className="fo-input font-mono tabular-nums sm:w-[176px]"
               />
             </div>
-            <div className="flex gap-2">
-              <button
-                type="submit"
-                className="rounded bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[var(--accent-fg)]"
-              >
+            <div className="flex gap-8">
+              <button type="submit" className="fo-btn fo-btn--primary">
                 Save reading
               </button>
-              <button
-                type="button"
-                onClick={() => setShowAddBrix(false)}
-                className="rounded border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text)]"
-              >
+              <button type="button" onClick={() => setShowAddBrix(false)} className="fo-btn fo-btn--ghost">
                 Cancel
               </button>
             </div>
           </form>
-          {brixError && <p className="mt-2 text-xs text-red-600">{brixError}</p>}
+          {brixError && <p className="fo-help fo-help--error mt-8">{brixError}</p>}
         </section>
       )}
 
-      {/* Optional SMS preview */}
       {showSmsPreview && (
-        <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[var(--text)]">
-              Farmer SMS preview ({field.id})
-            </h2>
-            <Link
-              href={`/sms?field=${encodeURIComponent(field.id)}`}
-              className="text-xs font-medium text-[var(--accent)] hover:underline"
-            >
-              Open full SMS composer
-            </Link>
+        <Panel aria-labelledby="sms-preview" className="flex flex-col gap-20">
+          <PanelHead
+            title={<span id="sms-preview">Farmer SMS preview</span>}
+            meta={`${field.id} · ${properties.farmer}`}
+            end={
+              <Link href={`/sms?field=${encodeURIComponent(field.id)}`} className="fo-link text-[14px] leading-[20px]">
+                Open the SMS composer
+              </Link>
+            }
+          />
+          <div className="grid grid-cols-1 gap-16 md:grid-cols-2">
+            <SmsPreview lang="मराठी · Marathi" meta={marMeta} text={marathiSms} marathi />
+            <SmsPreview lang="English" meta={engMeta} text={englishSms} />
           </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-3">
-              <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-                <span className="font-medium text-[var(--text)]">Marathi</span>
-                <span className="font-mono">
-                  {marMeta.length} chars · {marMeta.segments} seg ({marMeta.encoding})
-                </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text)]">{marathiSms}</p>
-            </div>
-            <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-3">
-              <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-                <span className="font-medium text-[var(--text)]">English</span>
-                <span className="font-mono">
-                  {engMeta.length} chars · {engMeta.segments} seg ({engMeta.encoding})
-                </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text)]">{englishSms}</p>
-            </div>
-          </div>
-          <p className="text-xs text-[var(--text-muted)]">
-            Preview only — sending requires an SMS gateway (next step).
-          </p>
-        </section>
+          <p className="meta m-0 text-ink-faint">Preview only. Sending needs an SMS gateway, the next step.</p>
+        </Panel>
       )}
 
-      {/* Map + Registration + Prediction interval */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-24 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <FieldMap fields={[field]} selectedId={field.id} heightClass="h-[240px]" />
+          <FieldMap fields={[field]} selectedId={field.id} heightClass="h-[280px]" />
         </div>
 
-        <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[var(--text)]">Registration details</h2>
-              {field.synthetic && <SyntheticBadge />}
-            </div>
-            <dl className="mt-3 space-y-1.5 text-xs">
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Season</dt>
-                <dd className="font-medium text-[var(--text)]">{properties.season}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Planting date</dt>
-                <dd className="font-mono text-[var(--text)]">
-                  {formatFullDate(properties.planting_date)}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Age (as of {detail.asOf})</dt>
-                <dd className="font-mono text-[var(--text)]">{field.ageMonths} months</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Variety</dt>
-                <dd className="font-medium text-[var(--text)]">{properties.variety}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Area</dt>
-                <dd className="font-mono text-[var(--text)]">{properties.area_ha} ha</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Centroid (WGS84)</dt>
-                <dd className="font-mono text-[var(--text)]">
+        <div className="grid grid-cols-1 gap-24 sm:grid-cols-2 lg:col-span-7">
+          <Panel className="flex flex-col gap-12">
+            <PanelHead title="Registration" end={field.synthetic && <SyntheticBadge />} />
+            <dl className="m-0">
+              <DefRow term="Season">{properties.season}</DefRow>
+              <DefRow term="Planting date">{formatFullDate(properties.planting_date)}</DefRow>
+              <DefRow term={`Age on ${formatFullDate(detail.asOf)}`}>{field.ageMonths} months</DefRow>
+              <DefRow term="Variety">{properties.variety}</DefRow>
+              <DefRow term="Area">{properties.area_ha} ha</DefRow>
+              <DefRow term="Centroid (WGS84)">
+                <span className="font-mono text-[12px] leading-[16px]">
                   {lat.toFixed(5)}, {lon.toFixed(5)}
-                </dd>
-              </div>
+                </span>
+              </DefRow>
             </dl>
-          </div>
+          </Panel>
 
-          <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-            <h2 className="text-sm font-semibold text-[var(--text)]">Ripeness prediction</h2>
-            <dl className="mt-3 space-y-1.5 text-xs">
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Predicted ripe week</dt>
-                <dd className="font-mono font-semibold text-[var(--text)]">
-                  {formatFullDate(prediction.ripe_week_start)}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">p50 median</dt>
-                <dd className="font-mono text-[var(--text)]">{formatFullDate(prediction.p50)}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Interval (p10 – p90)</dt>
-                <dd className="font-mono text-[var(--text)]">
-                  {formatFullDate(prediction.p10)} – {formatFullDate(prediction.p90)}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Width / confidence</dt>
-                <dd className="font-mono text-[var(--text)]">
-                  ±{Math.round(diffDays(prediction.p10, prediction.p90) / 2)}d ·{" "}
-                  {Math.round(prediction.confidence * 100)}%
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Planting-date baseline</dt>
-                <dd className="font-mono text-[var(--text)]">
-                  {formatFullDate(prediction.baseline_ripe_date)}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-[var(--text-muted)]">Delta vs baseline</dt>
-                <dd className="font-mono font-medium text-[var(--text)]">
-                  {formatDeltaDays(field.deltaDaysVsBaseline)}
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-3">
-              <PredictionIntervalBar
-                p10={prediction.p10}
-                p50={prediction.p50}
-                p90={prediction.p90}
-                baselineDate={prediction.baseline_ripe_date}
-                windowStart={padStart}
-                windowEnd={padEnd}
-              />
+          <Panel className="flex flex-col gap-12">
+            <PanelHead title="Ripeness prediction" meta={`${Math.round(prediction.confidence * 100)}% confidence`} />
+            <div className="flex flex-col gap-4">
+              <span className="text-[13px] leading-[20px] text-ink-soft">Predicted ripe week</span>
+              <span className="font-serif text-[36px] leading-[40px] text-spot">
+                {formatFullDate(prediction.ripe_week_start)}
+              </span>
             </div>
-          </div>
+            <dl className="m-0">
+              <DefRow term="p50 median">{formatFullDate(prediction.p50)}</DefRow>
+              <DefRow term="Interval p10 – p90">
+                {formatFullDate(prediction.p10)} – {formatFullDate(prediction.p90)}
+              </DefRow>
+              <DefRow term="Half-width">±{Math.round(diffDays(prediction.p10, prediction.p90) / 2)} d</DefRow>
+              <DefRow term="Planting-date baseline">{formatFullDate(prediction.baseline_ripe_date)}</DefRow>
+              <DefRow term="Δ vs baseline">
+                <span className="font-mono">{formatDeltaDays(field.deltaDaysVsBaseline)}</span>
+              </DefRow>
+            </dl>
+            <PredictionIntervalBar
+              p10={prediction.p10}
+              p50={prediction.p50}
+              p90={prediction.p90}
+              baselineDate={prediction.baseline_ripe_date}
+              windowStart={padStart}
+              windowEnd={padEnd}
+            />
+          </Panel>
         </div>
       </div>
 
-      {/* Sentinel-1 SAR chart */}
-      <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold text-[var(--text)]">
-              Sentinel-1 radar backscatter (VV, VH, VH/VV)
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">
-              {detail.timeseries?.source ?? "Sentinel-1 RTC"} ·{" "}
-              {detail.timeseries?.points.length ?? 0} passes · Planting marker at{" "}
-              {properties.planting_date}
-            </p>
-          </div>
-          {isTsSynthetic ? (
-            <SyntheticBadge label="Synthetic fixture SAR" />
-          ) : (
-            <span className="inline-flex items-center rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200 whitespace-nowrap">
-              Real Sentinel-1
-            </span>
-          )}
-        </div>
-        <SarBackscatterChart
-          points={detail.timeseries?.points ?? []}
-          plantingDate={properties.planting_date}
+      <Panel className="flex flex-col gap-20">
+        <PanelHead
+          title="Sentinel-1 radar backscatter"
+          meta={`${detail.timeseries?.source ?? "Sentinel-1 RTC"} · ${detail.timeseries?.points.length ?? 0} passes · planted ${formatFullDate(properties.planting_date)}`}
+          end={
+            isTsSynthetic ? (
+              <SyntheticBadge label="Synthetic fixture radar" />
+            ) : (
+              <span className="fo-badge fo-badge--positive">
+                <span className="fo-dot" aria-hidden="true" />
+                Real Sentinel-1
+              </span>
+            )
+          }
         />
-      </section>
+        <SarBackscatterChart points={detail.timeseries?.points ?? []} plantingDate={properties.planting_date} />
+      </Panel>
 
-      {/* Brix chart + reading log */}
-      <section className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold text-[var(--text)]">
-              Refractometer Brix readings vs cutting level ({cuttingLevel.toFixed(1)}°)
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">
-              Radar cannot measure sugar directly; factory Brix readings calibrate and confirm harvest readiness.
-            </p>
-          </div>
-          {isBrixSynthetic && <SyntheticBadge label="Synthetic Brix labels" />}
-        </div>
+      <Panel className="flex flex-col gap-20">
+        <PanelHead
+          title={`Brix readings against the ${cuttingLevel.toFixed(1)}° cutting level`}
+          meta="Radar cannot measure sugar. Factory refractometer readings decide ripeness and correct the model."
+          end={isBrixSynthetic && <SyntheticBadge label="Synthetic Brix labels" />}
+        />
 
         <BrixChart
           readings={combinedReadings}
@@ -434,49 +340,43 @@ export default function FieldDetailPage() {
         />
 
         {combinedReadings.length > 0 && (
-          <div className="mt-3 overflow-x-auto border-t border-[var(--border)] pt-3">
-            <table className="w-full text-left text-xs">
+          <div className="fo-table-wrap">
+            <table className="fo-table fo-table--compact">
               <thead>
-                <tr className="text-[var(--text-muted)]">
-                  <th className="py-1 pr-3 font-medium">Date</th>
-                  <th className="py-1 pr-3 font-medium">Brix (°)</th>
-                  <th className="py-1 pr-3 font-medium">Source</th>
-                  <th className="py-1 font-medium text-right">Action</th>
+                <tr>
+                  <th>Date</th>
+                  <th className="fo-num">Brix (°)</th>
+                  <th>Source</th>
+                  <th className="text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border)]">
+              <tbody>
                 {combinedReadings.map((r, i) => (
                   <tr key={r.localId ?? `${r.date}-${i}`}>
-                    <td className="py-1.5 pr-3 font-mono">{r.date}</td>
-                    <td className="py-1.5 pr-3 font-mono font-semibold">
-                      {r.brix.toFixed(1)}°
-                    </td>
-                    <td className="py-1.5 pr-3">
+                    <td className="tabular-nums">{formatFullDate(r.date)}</td>
+                    <td className="fo-num fo-table-key">{r.brix.toFixed(1)}</td>
+                    <td>
                       {r.local ? (
-                        <span className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[11px]">
-                          Staff entry (localStorage)
-                        </span>
+                        <span className="fo-badge">Staff entry · this browser</span>
                       ) : isBrixSynthetic ? (
                         <SyntheticBadge />
                       ) : (
-                        <span className="text-[var(--text-muted)]">Factory record</span>
+                        <span>Factory record</span>
                       )}
                     </td>
-                    <td className="py-1.5 text-right">
+                    <td className="text-right">
                       {r.local && r.localId ? (
                         <button
                           type="button"
-                          onClick={() =>
-                            setLocalReadings(deleteLocalBrixReading(field.id, r.localId!))
-                          }
+                          onClick={() => setLocalReadings(deleteLocalBrixReading(field.id, r.localId!))}
                           aria-label={`Delete reading from ${r.date}`}
-                          className="inline-flex items-center gap-1 text-red-700 hover:underline dark:text-red-400"
+                          className="fo-btn fo-btn--ghost fo-btn--sm text-negative"
                         >
-                          <Trash2 className="h-3 w-3" />
-                          Remove
+                          <Trash2 {...iconProps} />
+                          Delete
                         </button>
                       ) : (
-                        <span className="text-[var(--text-muted)]">—</span>
+                        <span className="text-ink-faint">—</span>
                       )}
                     </td>
                   </tr>
@@ -485,7 +385,7 @@ export default function FieldDetailPage() {
             </table>
           </div>
         )}
-      </section>
-    </div>
+      </Panel>
+    </Page>
   );
 }

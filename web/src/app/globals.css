@@ -1,43 +1,118 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+/* Folio design system: tokens (CSS variables, fonts, type classes) and fo- component classes.
+   The components sit in Tailwind's components layer so utilities can still adjust them. */
+@import "../styles/folio-tokens.css" layer(base);
+@import "../styles/folio-components.css" layer(components);
 
-:root {
-  --bg: #f6f6f2;
-  --surface: #ffffff;
-  --surface-subtle: #eeede6;
-  --border: #d9d6ca;
-  --text: #182018;
-  --text-muted: #525d51;
-  --accent: #225434;
-  --accent-fg: #ffffff;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Spacing utilities read in pixels so they match Folio's space-N names: p-24 = space-24.
+   Keep every value on the 4px grid (2 only for nudges inside small controls). */
+@theme {
+  --spacing: 1px;
 }
 
-.dark {
-  --bg: #111612;
-  --surface: #182019;
-  --surface-subtle: #202a21;
-  --border: #2e3b2f;
-  --text: #edf1ec;
-  --text-muted: #9dab9c;
-  --accent: #3d8b58;
-  --accent-fg: #ffffff;
+/* Folio colour roles as Tailwind colours: bg-paper, text-ink-soft, ring-rule, bg-well … */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-well: var(--well);
+  --color-well-hover: var(--well-hover);
+  --color-well-press: var(--well-press);
+  --color-glass: var(--glass);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-disabled: var(--ink-disabled);
+  --color-on-ink: var(--on-ink);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-rule-control: var(--rule-control);
+  --color-spot: var(--spot);
+  --color-spot-wash: var(--spot-wash);
+  --color-on-spot: var(--on-spot);
+  --color-positive: var(--positive);
+  --color-positive-wash: var(--positive-wash);
+  --color-caution: var(--caution);
+  --color-caution-wash: var(--caution-wash);
+  --color-negative: var(--negative);
+  --color-negative-wash: var(--negative-wash);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-wash: var(--cobalt-wash);
+  --color-chart-muted: var(--chart-muted);
 }
 
 html,
 body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
 }
 
-.font-mono {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+:lang(mr) {
+  font-family: var(--font-sans), "Noto Sans Devanagari", "Mukta", "Nirmala UI", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Display headline italic: the one turn of phrase per headline. */
+.fo-display em {
+  font-style: italic;
+}
+
+a.fo-link,
+.fo-link {
+  color: var(--spot);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+a.fo-link:hover,
+.fo-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Page-load entrance: fade plus 8px rise, once. */
+@keyframes ks-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.ks-enter {
+  animation: ks-enter var(--duration-slow) var(--ease-standard) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ks-enter {
+    animation: none;
+  }
+  .fo-spinner,
+  .fo-dot--live {
+    animation: none;
+  }
+}
+
+/* MapLibre controls float over satellite imagery; its icons are dark, so keep the paper surface. */
+.maplibregl-ctrl-group {
+  background: #f9f8f6 !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-overlay) !important;
+}
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
 
 @media print {
   body {
     background: #ffffff !important;
-    color: #000000 !important;
+    color: #151412 !important;
   }
   .no-print {
     display: none !important;

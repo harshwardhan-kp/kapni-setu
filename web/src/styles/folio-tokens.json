@@ -1,0 +1,787 @@
+{
+ "name": "Folio",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "Paper"
+   },
+   {
+    "id": "dark",
+    "name": "Night edition"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "paper",
+    "value": {
+     "light": "#efeeea",
+     "dark": "#131211"
+    },
+    "usage": "Page background for every surface: marketing pages, app canvas, docs. Light is uncoated newsprint, dark is the night edition. Never pure white or pure black."
+   },
+   {
+    "name": "paper-raised",
+    "value": {
+     "light": "#f9f8f6",
+     "dark": "#1d1c1a"
+    },
+    "usage": "The one surface lighter than the page (darker step in dark). Use only for things that sit above or stand forward: inputs, menus, popovers, dialogs, the command bar, the selected segment, the composer."
+   },
+   {
+    "name": "well",
+    "value": {
+     "light": "rgba(21,20,18,0.04)",
+     "dark": "rgba(236,234,229,0.04)"
+    },
+    "usage": "Default fill for cards, sidebars, code blocks and grouped sections. A well is pressed into the paper, never floated above it: no shadow, at most a `rule` ring."
+   },
+   {
+    "name": "well-hover",
+    "value": {
+     "light": "rgba(21,20,18,0.07)",
+     "dark": "rgba(236,234,229,0.07)"
+    },
+    "usage": "Hover fill for rows, ghost buttons and interactive wells; rest fill of the segmented control track and neutral badges."
+   },
+   {
+    "name": "well-press",
+    "value": {
+     "light": "rgba(21,20,18,0.11)",
+     "dark": "rgba(236,234,229,0.11)"
+    },
+    "usage": "Pressed and selected fill: active list rows, pressed buttons, progress tracks, avatar initials."
+   },
+   {
+    "name": "glass",
+    "value": {
+     "light": "rgba(239,238,234,0.84)",
+     "dark": "rgba(19,18,17,0.84)"
+    },
+    "usage": "Sticky navigation bars only, always with backdrop-filter blur(12px). Not a card material."
+   },
+   {
+    "name": "scrim",
+    "value": {
+     "light": "rgba(21,20,18,0.32)",
+     "dark": "rgba(0,0,0,0.56)"
+    },
+    "usage": "Backdrop behind dialogs and the command bar."
+   },
+   {
+    "name": "ink",
+    "value": {
+     "light": "#151412",
+     "dark": "#eceae5"
+    },
+    "usage": "Primary text, headlines and icons that carry meaning. Reads 12:1 or better on `paper`, `paper-raised` and every `well` step in both themes. Also the fill of primary buttons, checked controls and toasts."
+   },
+   {
+    "name": "ink-soft",
+    "value": {
+     "light": "#4c4a45",
+     "dark": "#b5b2ab"
+    },
+    "usage": "Secondary text: deks, descriptions, table cells that are not the key column, inactive nav items. At least 6:1 on `paper`, `paper-raised` and all `well` steps in both themes."
+   },
+   {
+    "name": "ink-faint",
+    "value": {
+     "light": "#65625c",
+     "dark": "#94918a"
+    },
+    "usage": "Meta text: captions, timestamps, placeholders, mono labels, section labels, inactive icons. At least 4.5:1 on `paper`, `paper-raised`, `well` and `well-hover` in both themes; do not set it on `well-press`."
+   },
+   {
+    "name": "ink-disabled",
+    "value": {
+     "light": "#a8a59f",
+     "dark": "#5c5a55"
+    },
+    "usage": "Text and icons of disabled controls only. Below 4.5:1 on purpose (WCAG exempts disabled controls); never for anything a person must read."
+   },
+   {
+    "name": "on-ink",
+    "value": {
+     "light": "#f9f8f6",
+     "dark": "#131211"
+    },
+    "usage": "Text and icons on an `ink` fill: primary buttons, toasts, tooltips, the inverted announcement bar, checked checkbox marks."
+   },
+   {
+    "name": "rule",
+    "value": {
+     "light": "rgba(21,20,18,0.10)",
+     "dark": "rgba(236,234,229,0.10)"
+    },
+    "usage": "Hairlines: dividers, table row lines, card rings, the bar under tabs and the top bar. 1px, never thicker."
+   },
+   {
+    "name": "rule-strong",
+    "value": {
+     "light": "rgba(21,20,18,0.17)",
+     "dark": "rgba(236,234,229,0.17)"
+    },
+    "usage": "Emphasised hairline: table header underline, secondary button ring on hover, keycap edges."
+   },
+   {
+    "name": "rule-control",
+    "value": {
+     "light": "#84817b",
+     "dark": "#6f6c66"
+    },
+    "usage": "Boundary of form controls a person must find: text inputs, selects, unchecked checkboxes and radios, the off switch track, the comparison chart series. 3:1 on `paper`, `paper-raised` and `well` in both themes."
+   },
+   {
+    "name": "focus",
+    "value": {
+     "light": "{ink}",
+     "dark": "{ink}"
+    },
+    "usage": "Keyboard focus ring: 2px solid, offset 2px, drawn with outline so nothing shifts. Solid ink reads 12:1 or better on every surface in both themes."
+   },
+   {
+    "name": "spot",
+    "value": {
+     "light": "{vermilion}",
+     "dark": "{vermilion}"
+    },
+    "usage": "The project's one spot ink, Vermilion by default. Use for links, the active nav marker, the selected tab bar, footnote marks, the lead chart series, the one figure that matters and plates. Switch inks per project with data-spot on <html> or by re-pointing this alias. Never a button fill except the marketing `spot` button."
+   },
+   {
+    "name": "spot-wash",
+    "value": {
+     "light": "{vermilion-wash}",
+     "dark": "{vermilion-wash}"
+    },
+    "usage": "Opaque tint of the spot ink: footnote chips, spot badges, highlighted search matches, spot callouts. Opaque so `spot` text on it holds 4.5:1 on any ground, wells included."
+   },
+   {
+    "name": "on-spot",
+    "value": {
+     "light": "#fbfaf8",
+     "dark": "#131211"
+    },
+    "usage": "Text and line art on any solid spot ink or `negative` fill. Paper-white in light, ink in dark (the dark inks are lighter)."
+   },
+   {
+    "name": "vermilion",
+    "value": {
+     "light": "#b23915",
+     "dark": "#f27a52"
+    },
+    "usage": "Default spot ink: a printer's cinnabar red-orange. Text-safe on `paper`, `paper-raised`, `well-hover` and its wash in both themes."
+   },
+   {
+    "name": "vermilion-wash",
+    "value": {
+     "light": "#f3e7e2",
+     "dark": "#3b2922"
+    },
+    "usage": "Opaque wash of Vermilion (the ink at 9% over `paper-raised`); see `spot-wash`."
+   },
+   {
+    "name": "cobalt",
+    "value": {
+     "light": "#2f49d1",
+     "dark": "#8fa2ff"
+    },
+    "usage": "Alternate spot ink for technical or data-heavy projects, and the one to choose when the product shows many error states. Text-safe on `paper`, `paper-raised`, `well-hover` and its wash in both themes."
+   },
+   {
+    "name": "cobalt-wash",
+    "value": {
+     "light": "#e7e8f3",
+     "dark": "#2d2f3a"
+    },
+    "usage": "Opaque wash of Cobalt (the ink at 9% over `paper-raised`); see `spot-wash`."
+   },
+   {
+    "name": "ochre",
+    "value": {
+     "light": "#845500",
+     "dark": "#e2a849"
+    },
+    "usage": "Alternate spot ink for warm, archival or finance projects. Also the value behind `caution`. Text-safe on `paper`, `paper-raised`, `well-hover` and its wash in both themes."
+   },
+   {
+    "name": "ochre-wash",
+    "value": {
+     "light": "#ede8dd",
+     "dark": "#393021"
+    },
+    "usage": "Opaque wash of Ochre (the ink at 10% over `paper-raised`); see `spot-wash`."
+   },
+   {
+    "name": "viridian",
+    "value": {
+     "light": "#1c6f4e",
+     "dark": "#62c69a"
+    },
+    "usage": "Alternate spot ink for health, climate and civic projects. Also the value behind `positive`. Text-safe on `paper`, `paper-raised`, `well-hover` and its wash in both themes."
+   },
+   {
+    "name": "viridian-wash",
+    "value": {
+     "light": "#e3eae5",
+     "dark": "#27342c"
+    },
+    "usage": "Opaque wash of Viridian (the ink at 10% over `paper-raised`); see `spot-wash`."
+   },
+   {
+    "name": "positive",
+    "value": {
+     "light": "{viridian}",
+     "dark": "{viridian}"
+    },
+    "usage": "Good change and success text: '+12% vs last month', 'Deployed'. Always paired with a word or icon, never colour alone."
+   },
+   {
+    "name": "positive-wash",
+    "value": {
+     "light": "{viridian-wash}",
+     "dark": "{viridian-wash}"
+    },
+    "usage": "Background of success badges and callouts; `positive` and `ink` text read on it on any ground."
+   },
+   {
+    "name": "caution",
+    "value": {
+     "light": "{ochre}",
+     "dark": "{ochre}"
+    },
+    "usage": "Warnings and pending states. Always paired with a word or icon."
+   },
+   {
+    "name": "caution-wash",
+    "value": {
+     "light": "{ochre-wash}",
+     "dark": "{ochre-wash}"
+    },
+    "usage": "Background of warning badges and callouts; `caution` and `ink` text read on it on any ground."
+   },
+   {
+    "name": "negative",
+    "value": {
+     "light": "#b01e3a",
+     "dark": "#ff8193"
+    },
+    "usage": "Errors, failed runs, destructive actions, bad change. A cooler crimson than Vermilion so the two never read as one. Always paired with a word or icon."
+   },
+   {
+    "name": "negative-wash",
+    "value": {
+     "light": "#f2e4e5",
+     "dark": "#3d2a2b"
+    },
+    "usage": "Background of error badges and callouts; `negative` and `ink` text read on it on any ground."
+   },
+   {
+    "name": "chart-lead",
+    "value": {
+     "light": "{spot}",
+     "dark": "{spot}"
+    },
+    "usage": "The series the chart is about: this period, the tracked metric, the chosen plan. One per chart."
+   },
+   {
+    "name": "chart-compare",
+    "value": {
+     "light": "{rule-control}",
+     "dark": "{rule-control}"
+    },
+    "usage": "The comparison series (last period, benchmark), drawn dashed. 3:1 on `paper` in both themes."
+   },
+   {
+    "name": "chart-muted",
+    "value": {
+     "light": "#bebbb5",
+     "dark": "#46443f"
+    },
+    "usage": "Context series, area fills and inactive bars. Below 3:1 on purpose: label these directly, never rely on them alone."
+   },
+   {
+    "name": "chart-grid",
+    "value": {
+     "light": "{rule}",
+     "dark": "{rule}"
+    },
+    "usage": "Gridlines and axis lines."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Instrument Serif",
+    "file": "fonts/InstrumentSerif-Regular-latin.woff2",
+    "weight": "400",
+    "style": "normal",
+    "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "Instrument Serif",
+    "file": "fonts/InstrumentSerif-Regular-latin-ext.woff2",
+    "weight": "400",
+    "style": "normal",
+    "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+   },
+   {
+    "family": "Instrument Serif",
+    "file": "fonts/InstrumentSerif-Italic-latin.woff2",
+    "weight": "400",
+    "style": "italic",
+    "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "Instrument Serif",
+    "file": "fonts/InstrumentSerif-Italic-latin-ext.woff2",
+    "weight": "400",
+    "style": "italic",
+    "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+   },
+   {
+    "family": "Instrument Sans",
+    "file": "fonts/InstrumentSans-Variable-latin.woff2",
+    "weight": "400 700",
+    "style": "normal",
+    "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "Instrument Sans",
+    "file": "fonts/InstrumentSans-Variable-latin-ext.woff2",
+    "weight": "400 700",
+    "style": "normal",
+    "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+   },
+   {
+    "family": "Instrument Sans",
+    "file": "fonts/InstrumentSans-Italic-Variable-latin.woff2",
+    "weight": "400 700",
+    "style": "italic",
+    "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "Geist Mono",
+    "file": "fonts/GeistMono-Variable-latin.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "Geist Mono",
+    "file": "fonts/GeistMono-Variable-latin-ext.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+   }
+  ],
+  "families": {
+   "serif": "\"Instrument Serif\", \"Iowan Old Style\", Georgia, serif",
+   "sans": "\"Instrument Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+   "mono": "\"Geist Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+  },
+  "groups": [
+   {
+    "name": "Display",
+    "family": "serif",
+    "styles": [
+     {
+      "name": "display-xl",
+      "fontSize": "88px",
+      "lineHeight": "88px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.02em",
+      "sample": "Answers you can *check*",
+      "usage": "One statement headline per marketing page, desktop only (64px below 768px). Sentence case, one italic phrase at most."
+     },
+     {
+      "name": "display-l",
+      "fontSize": "64px",
+      "lineHeight": "68px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.015em",
+      "sample": "Research that shows its sources",
+      "usage": "Standard hero headline; 44px below 768px."
+     },
+     {
+      "name": "display-m",
+      "fontSize": "48px",
+      "lineHeight": "52px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.01em",
+      "sample": "How a run works",
+      "usage": "Marketing section titles and closing CTA bands; 36px below 768px."
+     },
+     {
+      "name": "display-s",
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.005em",
+      "sample": "48,210",
+      "usage": "App page titles, stat figures, empty-state titles on wide screens."
+     },
+     {
+      "name": "display-xs",
+      "fontSize": "28px",
+      "lineHeight": "32px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "sample": "Delete this project?",
+      "usage": "Dialog titles, feature titles, editorial card titles, empty-state titles. The smallest size the serif is used at."
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "lead",
+      "fontSize": "18px",
+      "lineHeight": "28px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "sample": "Folio sets AI answers like a well-edited page.",
+      "usage": "Deks under display headlines and intros; `ink-soft`, max 34em."
+     },
+     {
+      "name": "body",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "sample": "Every claim carries a footnote that opens its source.",
+      "usage": "Reading text: assistant answers, docs, marketing paragraphs, composer input. Measure 68ch."
+     },
+     {
+      "name": "title",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": 500,
+      "letterSpacing": "0em",
+      "sample": "Weekly digest",
+      "usage": "Titles inside app UI: card, panel, menu group, toast and table titles."
+     },
+     {
+      "name": "ui",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "sample": "Search runs",
+      "usage": "Default interface text: nav rows, table cells, inputs, menu items, tabs."
+     },
+     {
+      "name": "ui-strong",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 500,
+      "letterSpacing": "0em",
+      "sample": "Save changes",
+      "usage": "Buttons, form labels, the current breadcrumb, the active nav row."
+     },
+     {
+      "name": "small",
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "letterSpacing": "0.005em",
+      "sample": "Visible to everyone in this workspace",
+      "usage": "Helper and error text, descriptions under checkboxes, toast bodies, secondary table lines."
+     }
+    ]
+   },
+   {
+    "name": "Mono",
+    "family": "mono",
+    "styles": [
+     {
+      "name": "meta",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "sample": "12 Dec 2026 · 4 sources",
+      "usage": "Labels, timestamps, counts, model names, badges, keycaps, column headers, section numbers. Sentence case, never uppercase-tracked."
+     },
+     {
+      "name": "code",
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "sample": "folio.run({ sources: 4 })",
+      "usage": "Inline code, code blocks, tool-call inputs and outputs."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "note": "4px grid. Names are the pixel value. 2px is only for nudges inside small controls.",
+  "tokens": [
+   {
+    "name": "space-2",
+    "value": "2px",
+    "usage": "Inset of the segmented control track; gap between sidebar rows."
+   },
+   {
+    "name": "space-4",
+    "value": "4px",
+    "usage": "Gap between keycaps; menu panel padding; label to its hint."
+   },
+   {
+    "name": "space-8",
+    "value": "8px",
+    "usage": "Icon to label in buttons; label to control in a field; gap between buttons in a group."
+   },
+   {
+    "name": "space-12",
+    "value": "12px",
+    "usage": "Input horizontal padding; table cell padding; sidebar padding; small button padding."
+   },
+   {
+    "name": "space-16",
+    "value": "16px",
+    "usage": "Medium button padding; stack gap inside cards; gap between form fields; top bar padding."
+   },
+   {
+    "name": "space-20",
+    "value": "20px",
+    "usage": "Compact card padding; large button padding; headline to dek."
+   },
+   {
+    "name": "space-24",
+    "value": "24px",
+    "usage": "Card and dialog padding; page gutter; grid gap; gap between tabs; section label offset above its group."
+   },
+   {
+    "name": "space-32",
+    "value": "32px",
+    "usage": "App content padding; dek to actions; gap between panels on wide screens."
+   },
+   {
+    "name": "space-40",
+    "value": "40px",
+    "usage": "Gap between form sections; empty state padding."
+   },
+   {
+    "name": "space-48",
+    "value": "48px",
+    "usage": "Section header to section content."
+   },
+   {
+    "name": "space-64",
+    "value": "64px",
+    "usage": "Hero bottom padding; gap between hero copy and its plate; footer top padding."
+   },
+   {
+    "name": "space-80",
+    "value": "80px",
+    "usage": "Section spacing on mobile."
+   },
+   {
+    "name": "space-96",
+    "value": "96px",
+    "usage": "Hero top padding under the nav bar; gap between feature rows."
+   },
+   {
+    "name": "space-128",
+    "value": "128px",
+    "usage": "Section spacing on marketing pages, desktop."
+   },
+   {
+    "name": "space-160",
+    "value": "160px",
+    "usage": "Space above the closing CTA band and the footer on long pages."
+   }
+  ]
+ },
+ "radius": {
+  "note": "Nested radius: inner = outer minus the padding between them, never below radius-xs.",
+  "tokens": [
+   {
+    "name": "radius-xs",
+    "value": "4px",
+    "usage": "Badges, keycaps, checkboxes, footnote chips, workspace avatars, inner items of the segmented control."
+   },
+   {
+    "name": "radius-sm",
+    "value": "6px",
+    "usage": "Buttons, inputs, selects, menu items, nav rows, tooltips."
+   },
+   {
+    "name": "radius-md",
+    "value": "10px",
+    "usage": "Cards, wells, menus, popovers, callouts, toasts."
+   },
+   {
+    "name": "radius-lg",
+    "value": "16px",
+    "usage": "Dialogs, the command bar, the composer, plates in app screens."
+   },
+   {
+    "name": "radius-xl",
+    "value": "24px",
+    "usage": "Hero and feature plates on marketing pages."
+   },
+   {
+    "name": "radius-full",
+    "value": "999px",
+    "usage": "People avatars, switch tracks and thumbs, status dots, progress tracks. Not buttons."
+   }
+  ]
+ },
+ "shadow": {
+  "note": "Only things that float get a shadow. Wells and cards never do.",
+  "tokens": [
+   {
+    "name": "shadow-ring",
+    "value": {
+     "light": "0 0 0 1px rgba(21,20,18,0.10)",
+     "dark": "0 0 0 1px rgba(236,234,229,0.10)"
+    },
+    "usage": "Hairline ring drawn as a shadow so it adds no layout: secondary buttons, outline cards, the selected segment, the active nav row."
+   },
+   {
+    "name": "shadow-overlay",
+    "value": {
+     "light": "0 0 0 1px rgba(21,20,18,0.08), 0 2px 4px rgba(21,20,18,0.04), 0 16px 32px -12px rgba(21,20,18,0.22)",
+     "dark": "0 0 0 1px rgba(236,234,229,0.10), 0 2px 4px rgba(0,0,0,0.32), 0 20px 40px -12px rgba(0,0,0,0.64)"
+    },
+    "usage": "Menus, popovers, dialogs, the command bar, toasts. Neutral, soft and small; never coloured."
+   }
+  ]
+ },
+ "layout": {
+  "note": "Fixed sizes and widths. Breakpoints are documentation; CSS media queries cannot read variables.",
+  "tokens": [
+   {
+    "name": "content-max",
+    "value": "1200px",
+    "usage": "Max width of marketing page content and app content areas."
+   },
+   {
+    "name": "measure",
+    "value": "68ch",
+    "usage": "Max line length for body text and assistant answers."
+   },
+   {
+    "name": "sidebar-width",
+    "value": "256px",
+    "usage": "App sidebar width; collapses to a sheet below 1024px."
+   },
+   {
+    "name": "topbar-height",
+    "value": "48px",
+    "usage": "App top bar height."
+   },
+   {
+    "name": "navbar-height",
+    "value": "64px",
+    "usage": "Marketing nav bar height."
+   },
+   {
+    "name": "announce-height",
+    "value": "36px",
+    "usage": "Announcement bar height."
+   },
+   {
+    "name": "control-sm",
+    "value": "28px",
+    "usage": "Small buttons, inputs, segmented control items, icon buttons in dense toolbars."
+   },
+   {
+    "name": "control-md",
+    "value": "36px",
+    "usage": "Default control height."
+   },
+   {
+    "name": "control-lg",
+    "value": "44px",
+    "usage": "Marketing CTAs and touch-first forms; also the minimum touch target."
+   },
+   {
+    "name": "bp-sm",
+    "value": "640px",
+    "usage": "Breakpoint: large phones."
+   },
+   {
+    "name": "bp-md",
+    "value": "768px",
+    "usage": "Breakpoint: tablets; display sizes step down below it."
+   },
+   {
+    "name": "bp-lg",
+    "value": "1024px",
+    "usage": "Breakpoint: the sidebar becomes a sheet below it."
+   },
+   {
+    "name": "bp-xl",
+    "value": "1280px",
+    "usage": "Breakpoint: wide desktop; source margins appear beside answers."
+   }
+  ]
+ },
+ "duration": {
+  "note": "One easing curve, three durations.",
+  "tokens": [
+   {
+    "name": "duration-fast",
+    "value": "120ms",
+    "usage": "Hover and press feedback: colour, background, ring, a 0.98 press scale."
+   },
+   {
+    "name": "duration-base",
+    "value": "180ms",
+    "usage": "Menus, tooltips, toasts and switches entering or changing."
+   },
+   {
+    "name": "duration-slow",
+    "value": "280ms",
+    "usage": "Dialogs, sheets and the single page-load entrance."
+   }
+  ]
+ },
+ "easing": {
+  "tokens": [
+   {
+    "name": "ease-standard",
+    "value": "cubic-bezier(0.2, 0, 0, 1)",
+    "usage": "Every transition that enters or changes."
+   },
+   {
+    "name": "ease-exit",
+    "value": "cubic-bezier(0.4, 0, 1, 1)",
+    "usage": "Things leaving: menus closing, toasts dismissing."
+   }
+  ]
+ },
+ "zIndex": {
+  "tokens": [
+   {
+    "name": "z-sticky",
+    "value": "20",
+    "usage": "Sticky nav bar and top bar."
+   },
+   {
+    "name": "z-dropdown",
+    "value": "30",
+    "usage": "Menus, popovers, tooltips, source previews."
+   },
+   {
+    "name": "z-overlay",
+    "value": "40",
+    "usage": "Dialogs, sheets, the command bar and their scrim."
+   },
+   {
+    "name": "z-toast",
+    "value": "50",
+    "usage": "Toasts."
+   }
+  ]
+ }
+}
